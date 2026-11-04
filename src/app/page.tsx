@@ -9,6 +9,7 @@ import { SkillPackList, LifeTrajectory, OssHost } from '@/src/constants'
 import { Icon } from '@/src/components/local-icon'
 import HeroArtScene from '@/src/components/hero-three-scene'
 import WechatApplet from '../components/wechat-applet'
+import GithubContributions from '@/src/components/github-contributions'
 
 const GITHUB_URL = process.env.NEXT_PUBLIC_GITHUB_LINK || 'https://github.com/typeofNaN'
 const BLOG_URL = 'https://typeofNaN.github.io/vuepress-blog/'
@@ -134,6 +135,8 @@ const Home = () => {
             className="block text-lg leading-[1.85] text-[var(--site-foreground)] italic max-sm:text-base"
           />
         </section>
+
+        <GithubContributions />
 
         <section
           data-reveal
