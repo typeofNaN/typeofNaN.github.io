@@ -1166,3 +1166,89 @@ html[data-theme-mode='light'] .theme-mode-icon-light,
 html[data-theme-mode='dark'] .theme-mode-icon-dark {
   display: inline-block !important;
 }
+
+/* ---------- 开场动画：手写体 typeofNaN 彩色逐笔书写 ---------- */
+.opening-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #050505;
+  opacity: 1;
+  visibility: visible;
+  /* 兜底：脚本异常时 10 秒后强制隐藏，避免黑屏卡住页面 */
+  animation: intro-failsafe 10000ms steps(1, end) both;
+}
+
+/* 水合完成后才正式开始 5 秒动画，保证书写过程完整可见 */
+.opening-intro[data-writing='true'] {
+  animation: intro-screen 5000ms linear both;
+}
+
+.opening-intro__word {
+  width: min(78vw, 680px);
+  height: auto;
+  overflow: visible;
+}
+
+/* 每条 path 就是一笔：默认收起，笔画可见地一笔笔写出来 */
+.opening-intro__word .intro-stroke {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--stroke-length, 2000);
+  stroke-dashoffset: var(--stroke-length, 2000);
+}
+
+.opening-intro[data-writing='true'] .intro-stroke {
+  animation: intro-write var(--stroke-duration, 200ms) cubic-bezier(0.35, 0, 0.25, 1) both;
+  animation-delay: var(--stroke-delay, 0ms);
+}
+
+@keyframes intro-screen {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  84% {
+    opacity: 1;
+    visibility: visible;
+  }
+  99.9% {
+    opacity: 0;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-failsafe {
+  0%,
+  99% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-write {
+  from {
+    stroke-dashoffset: var(--stroke-length, 2000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-intro {
+    display: none;
+  }
+}

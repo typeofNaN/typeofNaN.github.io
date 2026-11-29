@@ -5,6 +5,7 @@ import { CommonFooter, CommonHeader } from './components'
 import LoveHeart from '@/src/components/heart-animate'
 import ThemeProvider from '@/src/components/theme-provider'
 import SiteMotion from '@/src/components/site-motion'
+import OpeningIntro from '@/src/components/opening-intro'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: { children: React.ReactNode }) => (
   <html lang="zh-CN" suppressHydrationWarning>
     <body>
+      <OpeningIntro />
       <Script id="theme-mode" strategy="beforeInteractive">
         {`try {
           const theme = localStorage.getItem('theme')
