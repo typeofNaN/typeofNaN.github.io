@@ -9,7 +9,7 @@ import OpeningIntro from '@/src/components/opening-intro'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'typeofNaN - 喜欢就是信仰，热爱会是力量',
+  title: 'typeofNaN',
   keywords: 'typeofNaN、六碗面、个人网站、前端技术开发、JavaScript 技术',
   description: '喜欢就是信仰，热爱会是力量',
 }
