@@ -18,7 +18,7 @@ const getNextTheme = (theme: string) => {
 }
 
 const ToggleTheme = () => {
-  const { theme = 'system', setTheme } = useTheme()
+  const { theme = 'system', resolvedTheme, setTheme } = useTheme()
 
   useEffect(() => {
     document.documentElement.dataset.themeMode = theme
@@ -27,9 +27,17 @@ const ToggleTheme = () => {
   const handleClick = useCallback(
     async (event: MouseEvent<HTMLDivElement>) => {
       const nextTheme = getNextTheme(theme)
-      const isDarkMode = theme === 'dark'
+      // 动画方向取决于「当前实际渲染的主题」，跟随系统时 theme 恒为 system，必须用 resolvedTheme
+      const isDarkMode = resolvedTheme === 'dark'
       const x = event.clientX
       const y = event.clientY
+
+      // 不支持 View Transitions 的浏览器（Firefox / Safari 18-）直接切换，避免抛错导致无法切换主题
+      if (!document.startViewTransition) {
+        document.documentElement.dataset.themeMode = nextTheme
+        setTheme(nextTheme)
+        return
+      }
 
       const endRadius = Math.hypot(
         Math.max(x, window.innerWidth - x),
@@ -56,7 +64,7 @@ const ToggleTheme = () => {
         },
       )
     },
-    [theme, setTheme],
+    [theme, resolvedTheme, setTheme],
   )
 
   return (
