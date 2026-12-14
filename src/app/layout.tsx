@@ -17,13 +17,14 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => (
   <html lang="zh-CN" suppressHydrationWarning>
-    <body>
-      {/* 仅生产环境注入：非法域名在页面渲染前跳回官方域名，开发环境不做限制 */}
+    <head>
+      {/* 原生内联脚本：HTML 解析阶段立即同步执行，不依赖 Next.js 客户端 JS 加载。
+          仅生产环境注入；非法域名在页面渲染前跳回官方域名，开发环境不限制。 */}
       {process.env.NODE_ENV === 'production' && (
-        <Script id="domain-guard" strategy="beforeInteractive">
-          {buildDomainGuardScript()}
-        </Script>
+        <script id="domain-guard" dangerouslySetInnerHTML={{ __html: buildDomainGuardScript() }} />
       )}
+    </head>
+    <body>
       <OpeningIntro />
       <Script id="theme-mode" strategy="beforeInteractive">
         {`try {
