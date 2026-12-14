@@ -6,6 +6,7 @@ import LoveHeart from '@/src/components/heart-animate'
 import ThemeProvider from '@/src/components/theme-provider'
 import SiteMotion from '@/src/components/site-motion'
 import OpeningIntro from '@/src/components/opening-intro'
+import { buildDomainGuardScript } from '@/src/utils/domain-guard'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -17,6 +18,12 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: { children: React.ReactNode }) => (
   <html lang="zh-CN" suppressHydrationWarning>
     <body>
+      {/* 仅生产环境注入：非法域名在页面渲染前跳回官方域名，开发环境不做限制 */}
+      {process.env.NODE_ENV === 'production' && (
+        <Script id="domain-guard" strategy="beforeInteractive">
+          {buildDomainGuardScript()}
+        </Script>
+      )}
       <OpeningIntro />
       <Script id="theme-mode" strategy="beforeInteractive">
         {`try {
