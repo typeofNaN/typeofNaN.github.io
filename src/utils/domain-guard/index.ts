@@ -12,13 +12,14 @@ export const ALLOWED_HOSTNAMES = [
   'typeofnan.github.io',
   'typeofnan.cn',
   'www.typeofnan.cn',
+  'typeofnan.pages.dev',
 ] as const
 
 /** 本地 / 开发主机名，直接放行（生产构建在本地预览时也不会被拦截）。 */
 export const LOCAL_HOSTNAMES = ['', 'localhost', '127.0.0.1', '::1'] as const
 
 /** 非法域名统一跳转到这里。 */
-export const CANONICAL_ORIGIN = 'https://typeofnan.github.io'
+export const CANONICAL_ORIGIN = 'https://typeofnan.cn'
 
 /** 警示横幅停留时长（毫秒），之后自动跳回官方域名。 */
 export const WARNING_DELAY_MS = 8000
