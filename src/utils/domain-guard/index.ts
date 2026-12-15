@@ -22,7 +22,7 @@ export const LOCAL_HOSTNAMES = ['', 'localhost', '127.0.0.1', '::1'] as const
 export const CANONICAL_ORIGIN = 'https://typeofnan.cn'
 
 /** 警示横幅停留时长（毫秒），之后自动跳回官方域名。 */
-export const WARNING_DELAY_MS = 8000
+export const WARNING_DELAY_MS = 5000
 
 /**
  * 生成域名守卫的内联脚本字符串（自包含，不引用任何外部变量）。
@@ -65,7 +65,7 @@ export function buildDomainGuardScript(): string {
         + '检测到您正在访问未经授权镜像本站的域名，本站内容并非在此地址发布。'
         + '</p>'
         + '<p style="font-size:15px;line-height:1.8;color:#c8c8d0;margin:0 0 26px">'
-        + '唯一官方地址：<a style="color:#7aa2ff" href="' + canonical + '">typeofnan.github.io</a>'
+        + '唯一官方地址：<a style="color:#7aa2ff" href="' + canonical + '">typeofnan.cn</a>'
         + '</p>'
         + '<a id="domain-guard-go" style="display:inline-block;padding:11px 22px;border-radius:8px;'
         + 'background:#7aa2ff;color:#0b0b0f;font-weight:700;text-decoration:none" href="' + url + '">立即前往官方站点</a>'
