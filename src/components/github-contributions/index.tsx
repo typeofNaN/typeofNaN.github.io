@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ExternalLink, RefreshCw } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { buildContributionWeeks, contributionLevel, contributionSummary, fetchPublicCommitCounts, getContributionAtPoint, getResponsiveCanvasGrid, positionCanvasLabel, type CanvasGrid, type ContributionDay } from '@/src/utils/github-contributions'
+import { REVEAL_CLASS } from '@/src/constants/reveal'
 
 const USERNAME = 'typeofNaN'
 const LIGHT_COLORS = ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39']
@@ -124,30 +125,40 @@ const GithubContributions = () => {
     setTooltip(day ? { day, x: Math.max(58, Math.min(rect.width - 58, pointerX)), y: pointerY } : null)
   }
 
-  return <section data-reveal className="reveal-up border-b border-[var(--site-border)] py-[54px] max-[800px]:py-10" aria-labelledby="github-contributions-title">
+  const statClass = (side: 'left' | 'right') => [
+    'relative hidden min-w-0 text-center text-[var(--site-subtle)] min-[1100px]:block',
+    '[&>span:not(:first-child)]:mt-[3px] [&>span:not(:first-child)]:block [&>span:not(:first-child)]:text-[8px] [&>span:not(:first-child)]:tracking-[0.2em]',
+    'after:absolute after:top-1/2 after:h-px after:w-[clamp(22px,3vw,54px)]',
+    'after:bg-[linear-gradient(90deg,transparent,var(--site-border))]',
+    side === 'left'
+      ? 'after:right-0'
+      : 'after:right-auto after:left-0 after:[transform:rotate(180deg)]',
+  ].join(' ')
+
+  return <section data-reveal className={`${REVEAL_CLASS} border-b border-[var(--site-border)] py-[54px] max-[800px]:py-10`} aria-labelledby="github-contributions-title">
     <div className="mb-7 flex items-end justify-between gap-6 max-sm:flex-wrap max-sm:items-start max-sm:gap-3">
       <div><span className="mb-5 block h-0.5 w-[34px] bg-[var(--site-accent)]" /><h2 id="github-contributions-title" className="text-[29px] tracking-[-.03em]">GitHub 日历</h2><p className="mt-2 text-[9px] tracking-[.24em] text-[var(--site-subtle)]">PUBLIC REPOSITORY COMMITS</p></div>
       <Link href={`https://github.com/${USERNAME}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs text-[var(--site-muted)] transition-colors hover:text-[var(--site-accent)]">@{USERNAME} <ExternalLink className="h-3.5 w-3.5" /></Link>
     </div>
-    <div className="contribution-card rounded-md border border-[var(--site-border)] bg-[var(--site-surface)] p-5 max-sm:px-3">
-      <div className="contribution-chart-layout">
-        <aside className="contribution-stat contribution-stat-left" aria-label={loading ? '正在加载年度提交统计' : `过去一年共 ${summary.total} 次公开提交`}>
-          <span className="contribution-stat-kicker">YEARLY</span>
-          <strong>{loading ? '—' : summary.total}</strong>
+    <div className="rounded-md border border-[var(--site-border)] bg-[var(--site-surface)] p-5 max-sm:px-3">
+      <div className="grid items-center min-[1100px]:grid-cols-[minmax(150px,1fr)_minmax(640px,780px)_minmax(150px,1fr)] min-[1100px]:gap-[clamp(18px,2.2vw,42px)]">
+        <aside className={statClass('left')} aria-label={loading ? '正在加载年度提交统计' : `过去一年共 ${summary.total} 次公开提交`}>
+          <span className="mb-1 block text-[8px] tracking-[0.25em] text-[var(--site-accent)]">YEARLY</span>
+          <strong className="block font-[Georgia,'Times_New_Roman',serif] text-[clamp(28px,2.2vw,42px)] leading-none font-normal">{loading ? '—' : summary.total}</strong>
           <span>PUBLIC COMMITS</span>
         </aside>
-        <div ref={shellRef} className="contribution-canvas-shell" aria-busy={loading}>
-          <canvas ref={canvasRef} aria-label={`${USERNAME} 过去一年的公开仓库提交日历`} onPointerMove={handlePointer} onPointerLeave={() => setTooltip(null)} />
-          {loading && <div className="contribution-canvas-loading" role="status"><span />正在获取提交记录…</div>}
-          {tooltip && <div className={`contribution-tooltip ${tooltip.y < 58 ? 'is-below' : ''}`} style={{ left: tooltip.x, top: tooltip.y }}><strong>{tooltip.day.count} 次提交</strong><span>{tooltip.day.date}</span></div>}
+        <div ref={shellRef} className="relative min-h-[clamp(82px,17vw,132px)] w-full overflow-visible" aria-busy={loading}>
+          <canvas ref={canvasRef} className="block w-full touch-pan-y" aria-label={`${USERNAME} 过去一年的公开仓库提交日历`} onPointerMove={handlePointer} onPointerLeave={() => setTooltip(null)} />
+          {loading && <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-[4px] bg-[color-mix(in_srgb,var(--site-surface)_86%,transparent)] text-[11px] text-[var(--site-subtle)]" role="status"><span className="h-3 w-3 animate-[contribution-pulse_1.4s_ease-in-out_infinite_alternate] rounded-full border-2 border-[var(--site-border)] border-t-[var(--site-accent)] motion-reduce:animate-none" />正在获取提交记录…</div>}
+          {tooltip && <div className={`pointer-events-none absolute z-2 grid min-w-[104px] gap-0.5 rounded-[5px] border border-[var(--site-border)] bg-[var(--site-text)] px-[9px] py-[7px] text-[10px] leading-[1.4] whitespace-nowrap shadow-[0_5px_16px_rgb(0_0_0/18%)] [&_span]:opacity-[0.72] ${tooltip.y < 58 ? '[transform:translate(-50%,15px)]' : '[transform:translate(-50%,calc(-100%_-_9px))]'}`} style={{ left: tooltip.x, top: tooltip.y }}><strong>{tooltip.day.count} 次提交</strong><span>{tooltip.day.date}</span></div>}
         </div>
-        <aside className="contribution-stat contribution-stat-right" aria-label={loading ? '正在加载年度活跃日统计' : `过去一年有 ${summary.activeDays} 个活跃日`}>
-          <span className="contribution-stat-kicker">ACTIVITY</span>
-          <strong>{loading ? '—' : summary.activeDays}</strong>
+        <aside className={statClass('right')} aria-label={loading ? '正在加载年度活跃日统计' : `过去一年有 ${summary.activeDays} 个活跃日`}>
+          <span className="mb-1 block text-[8px] tracking-[0.25em] text-[var(--site-accent)]">ACTIVITY</span>
+          <strong className="block font-[Georgia,'Times_New_Roman',serif] text-[clamp(28px,2.2vw,42px)] leading-none font-normal">{loading ? '—' : summary.activeDays}</strong>
           <span>ACTIVE DAYS</span>
-          <div className="contribution-legend" aria-hidden="true"><em>少</em>
-            {LIGHT_COLORS.map((color, index) => <i key={color} style={{ '--legend-light': color, '--legend-dark': DARK_COLORS[index] } as CSSProperties} />)}
-            <em>多</em>
+          <div className="mt-3 flex justify-center gap-[3px]" aria-hidden="true"><em className="mx-0.5 text-[8px] leading-[7px] text-[var(--site-subtle)] not-italic">少</em>
+            {LIGHT_COLORS.map((color, index) => <i key={color} className="h-[7px] w-[7px] rounded-[2px] bg-[var(--legend-light)] dark:bg-[var(--legend-dark)]" style={{ '--legend-light': color, '--legend-dark': DARK_COLORS[index] } as CSSProperties} />)}
+            <em className="mx-0.5 text-[8px] leading-[7px] text-[var(--site-subtle)] not-italic">多</em>
           </div>
         </aside>
       </div>

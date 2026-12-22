@@ -1,0 +1,52 @@
+/* Tailwind 无法用纯工具类定义 @keyframes，故仅保留这 4 段关键帧；
+   动画声明、布局与描边样式全部在 index.tsx 中用 Tailwind 工具类表达。 */
+@keyframes intro-screen {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  84% {
+    opacity: 1;
+    visibility: visible;
+  }
+  99.9% {
+    opacity: 0;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-failsafe {
+  0%,
+  99% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-dismiss {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-write {
+  from {
+    stroke-dashoffset: var(--stroke-length, 2000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

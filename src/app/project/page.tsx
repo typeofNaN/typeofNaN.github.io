@@ -8,6 +8,7 @@ import { Icon } from '@/src/components/local-icon'
 import MediaLightbox from '@/src/components/media-lightbox'
 import UiModal from '@/src/components/ui-modal'
 import { OssHost } from '@/src/constants'
+import { PAGE_INTRO_CLASS, REVEAL_CLASS } from '@/src/constants/reveal'
 import { ProjectApi, ProjectGroupApi } from '@/src/service'
 
 /**
@@ -141,7 +142,7 @@ const Project = () => {
     <div className="mx-auto flex min-h-[calc(100vh-121px)] w-full max-w-[1280px] flex-col px-5 pt-12 pb-20 sm:px-8 lg:px-10">
       <header
         data-reveal
-        className="page-intro reveal-up mb-12 grid grid-cols-[1fr_auto] items-end border-b border-[var(--site-border)] pb-8 max-md:grid-cols-1"
+        className={`${PAGE_INTRO_CLASS} ${REVEAL_CLASS} mb-12 grid grid-cols-[1fr_auto] items-end border-b border-[var(--site-border)] pb-8 max-md:grid-cols-1`}
       >
         <div>
           <h1 className="font-serif text-[46px] leading-none font-semibold tracking-[-.04em]">
@@ -161,7 +162,7 @@ const Project = () => {
         {projectGroupList.map((projectGroup, groupIndex) => (
           <section
             data-reveal
-            className="reveal-up"
+            className={`${REVEAL_CLASS} group`}
             style={{ '--reveal-delay': `${Math.min(groupIndex, 3) * 70}ms` } as CSSProperties}
             key={projectGroup.projectGroupId}
           >
@@ -177,16 +178,21 @@ const Project = () => {
             <div className="grid grid-cols-2 max-md:grid-cols-1">
               {projectGroup.projectList.map((project, projectIndex) => (
                 <div
-                  className="project-row border-b border-[var(--site-border)] even:border-l max-md:even:border-l-0"
-                  style={{ '--item-index': projectIndex } as CSSProperties}
+                  className="border-b border-[var(--site-border)] opacity-0 [transform:translate3d(0,14px,0)] even:border-l group-data-[visible=true]:animate-[item-rise_560ms_cubic-bezier(0.22,1,0.36,1)_var(--item-delay,100ms)_both] max-md:even:border-l-0"
+                  style={{ '--item-delay': `${projectIndex * 55 + 100}ms` } as CSSProperties}
                   key={project.projectId}
                 >
                   <button
                     type="button"
-                    className="project-card group flex min-h-[106px] w-full cursor-pointer items-center gap-5 bg-transparent px-4 py-5 text-left font-[inherit] text-[var(--site-foreground)] sm:px-5"
+                    className={[
+                      'group relative flex min-h-[106px] w-full cursor-pointer items-center gap-5 overflow-hidden bg-transparent px-4 py-5 text-left font-[inherit] text-[var(--site-foreground)] sm:px-5',
+                      'transition-[background-color,transform,box-shadow] duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
+                      'hover:z-1 hover:bg-[var(--site-accent-soft)] hover:shadow-[var(--site-shadow)] hover:-translate-y-0.75',
+                      'after:absolute after:top-0 after:bottom-0 after:left-0 after:w-[3px] after:bg-[var(--site-accent)] after:origin-bottom after:[transform:scaleY(0)] after:transition-[transform] after:duration-300 hover:after:[transform:scaleY(1)]',
+                    ].join(' ')}
                     onClick={() => handleClickProject(project.projectId)}
                   >
-                    <div className="project-icon flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-[10px] bg-[var(--site-accent-soft)] group-hover:bg-[var(--site-surface)]">
+                    <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-[10px] bg-[var(--site-accent-soft)] transition-[background-color,transform] duration-[340ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[var(--site-surface)] group-hover:[transform:rotate(-3deg)_scale(1.08)]">
                       <img
                         src={OssHost + project.projectIconUrl}
                         width={42}

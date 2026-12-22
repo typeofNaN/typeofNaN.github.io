@@ -9,6 +9,7 @@ import OpeningIntro from '@/src/components/opening-intro'
 import PwaRegister from '@/src/components/pwa-register'
 import { buildDomainGuardScript } from '@/src/utils/domain-guard'
 import './globals.css'
+import './animations.css'
 
 export const metadata: Metadata = {
   title: 'typeofNaN',
@@ -45,7 +46,10 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => (
         }`}
       </Script>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-        <div className="site-background fixed inset-0 -z-1" />
+        <div
+          className="fixed inset-0 -z-1 bg-[linear-gradient(var(--site-background),var(--site-background)),url(../assets/images/background.png)] bg-[position:top_center] bg-repeat"
+          aria-hidden="true"
+        />
         <SiteMotion />
         <PwaRegister />
         <LoveHeart>

@@ -26,6 +26,27 @@ let timelineThumbnailObserver: IntersectionObserver | undefined
 const MAP_GLASS_CLASS =
   'border border-white/75! bg-[rgba(252,253,251,0.9)]! shadow-[0_18px_48px_rgba(35,59,51,0.16)]! backdrop-blur-[18px] dark:border-white/10! dark:bg-[rgba(19,27,26,0.9)]! dark:text-[#e8efec]'
 
+// MapLibre 动态创建的 marker 无法在 JSX 中声明，用静态 Tailwind 类名字符串赋值
+const MAP_MARKER_CLASS = [
+  'relative block h-[64px] w-[58px] cursor-pointer overflow-visible rounded-[9px]',
+  'border border-[rgba(255,255,255,0.98)] bg-[rgba(255,255,255,0.97)] px-1 pt-1 pb-2.5',
+  'shadow-[0_8px_24px_rgba(24,47,41,0.3),0_1px_2px_rgba(24,47,41,0.18)]',
+  'animate-[marker-pop_440ms_cubic-bezier(0.22,1,0.36,1)]',
+  'transition-[transform,box-shadow] duration-[180ms] ease-[ease]',
+  'hover:z-2 hover:shadow-[0_12px_28px_rgba(31,45,50,0.4)]',
+  'hover:[transform:translateY(-3px)_scale(1.08)_rotate(-1deg)]',
+  'motion-reduce:animate-none motion-reduce:transition-none motion-reduce:[transform:none]',
+  'after:absolute after:bottom-[-7px] after:left-1/2 after:h-[10px] after:w-[10px] after:rounded-full',
+  'after:border-2 after:border-white after:bg-[#d9685e]',
+  'after:shadow-[0_2px_7px_rgba(147,54,46,0.38)] after:[transform:translateX(-50%)]',
+].join(' ')
+const MAP_MARKER_ERROR_CLASS = 'h-[22px]! w-[22px]! p-0! rounded-full! bg-[#d9685e]!'
+const MAP_TIMELINE_SCROLL_CLASS =
+  '[overscroll-behavior:contain] [scrollbar-width:thin] [scrollbar-color:rgba(68,103,94,0.22)_transparent] [&::-webkit-scrollbar]:w-[5px] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[rgba(68,103,94,0.22)]'
+const MAP_TIMELINE_COLLAPSE_CLASS =
+  'grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
+const MAP_TIMELINE_COLLAPSED_CLASS = 'grid-rows-[0fr]! opacity-0! pointer-events-none'
+
 const resolveMediaUrl = (url: string) => {
   if (/^(https?:)?\/\//i.test(url) || url.startsWith('data:') || url.startsWith('blob:')) {
     return url
@@ -286,11 +307,11 @@ const MapPage = () => {
 
           const markerElement = document.createElement('button')
           markerElement.type = 'button'
-          markerElement.className = 'map-photo-marker'
+          markerElement.className = MAP_MARKER_CLASS
           markerElement.title = points.find((item) => item.mapPointId === id)?.title || '查看媒体'
 
           const mediaElement = document.createElement(VIDEO_PATTERN.test(cover) ? 'video' : 'img')
-          mediaElement.className = 'map-photo-marker-media'
+          mediaElement.className = 'pointer-events-none block h-full w-full rounded-[6px] object-cover'
           mediaElement.src = resolveMediaUrl(cover)
           if (mediaElement instanceof HTMLVideoElement) {
             mediaElement.muted = true
@@ -300,7 +321,7 @@ const MapPage = () => {
             mediaElement.alt = markerElement.title
           }
           mediaElement.addEventListener('error', () => {
-            markerElement.classList.add('is-error')
+            markerElement.classList.add(...MAP_MARKER_ERROR_CLASS.split(' '))
             mediaElement.remove()
           })
           markerElement.appendChild(mediaElement)
@@ -402,7 +423,7 @@ const MapPage = () => {
     <div className="map-page fixed top-[60px] right-0 bottom-[60px] left-0 bg-[#dfe8e5]">
       <div className="relative h-full w-full">
         <div ref={container} className="absolute! inset-0" />
-        <div className="map-floating-summary pointer-events-none absolute top-5 left-[348px] z-1 flex items-center gap-5 max-md:top-3 max-md:left-3">
+        <div className="pointer-events-none absolute top-5 left-[348px] z-1 flex animate-[map-summary-enter_700ms_cubic-bezier(0.22,1,0.36,1)_180ms_both] items-center gap-5 max-md:top-3 max-md:left-3">
           <div className={`${MAP_GLASS_CLASS} rounded-2xl px-5 py-3.5 max-md:px-4 max-md:py-3`}>
             <h1 className="font-serif text-[26px] leading-none font-semibold tracking-[-0.03em] text-[#183a33] dark:text-[#e4f0ec] max-md:text-xl">
               时光足迹
@@ -448,7 +469,7 @@ const MapPage = () => {
           <PanelLeftOpen className="h-[22px] w-[22px]" aria-hidden="true" />
         </button>
         <aside
-          className={`${MAP_GLASS_CLASS} map-timeline-panel map-panel-enter absolute top-4 bottom-4 left-4 z-2 flex w-[312px] min-w-0 flex-col overflow-hidden rounded-[20px] max-md:top-3 max-md:right-3 max-md:bottom-3 max-md:left-3 max-md:z-4 max-md:w-auto max-md:max-w-[350px] max-md:origin-bottom-left max-md:transition-[opacity,transform] ${timelineOpen ? 'max-md:pointer-events-auto max-md:translate-x-0 max-md:scale-100 max-md:opacity-100' : 'max-md:pointer-events-none max-md:translate-x-[calc(-100%_-_24px)] max-md:scale-[0.96] max-md:opacity-0'}`}
+          className={`${MAP_GLASS_CLASS} backdrop-blur-none! contain-[layout_paint] min-[769px]:animate-[map-panel-enter_720ms_cubic-bezier(0.22,1,0.36,1)_80ms_both] absolute top-4 bottom-4 left-4 z-2 flex w-[312px] min-w-0 flex-col overflow-hidden rounded-[20px] max-md:top-3 max-md:right-3 max-md:bottom-3 max-md:left-3 max-md:z-4 max-md:w-auto max-md:max-w-[350px] max-md:origin-bottom-left max-md:transition-[opacity,transform] ${timelineOpen ? 'max-md:pointer-events-auto max-md:translate-x-0 max-md:scale-100 max-md:opacity-100' : 'max-md:pointer-events-none max-md:translate-x-[calc(-100%_-_24px)] max-md:scale-[0.96] max-md:opacity-0'}`}
           aria-label="足迹时间线"
         >
           <div className="border-b border-[rgba(112,129,136,0.16)] px-5 pt-[18px] pb-4">
@@ -467,7 +488,7 @@ const MapPage = () => {
             </div>
             <p className="mt-1 text-xs text-[#7a8782]">沿着日期，重访走过的地方</p>
           </div>
-          <div className="map-timeline-scroll min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-[14px] pt-[14px] pb-[18px]">
+          <div className={`${MAP_TIMELINE_SCROLL_CLASS} min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-[14px] pt-[14px] pb-[18px]`}>
             {timeline.length ? (
               <div className="min-w-0">
                 {timeline.map(({ year, months }) => {
@@ -493,7 +514,7 @@ const MapPage = () => {
                         />
                       </button>
                       <div
-                        className={`map-timeline-collapse map-timeline-collapse-year ${yearCollapsed ? 'is-collapsed' : ''}`}
+                        className={`${MAP_TIMELINE_COLLAPSE_CLASS} transition-[opacity] duration-[140ms] ease-[ease] ${yearCollapsed ? MAP_TIMELINE_COLLAPSED_CLASS : ''}`}
                         aria-hidden={yearCollapsed}
                       >
                         <div className="min-h-0 overflow-hidden">
@@ -518,7 +539,7 @@ const MapPage = () => {
                                   </span>
                                 </button>
                                 <div
-                                  className={`map-timeline-collapse ${monthCollapsed ? 'is-collapsed' : ''}`}
+                                  className={`${MAP_TIMELINE_COLLAPSE_CLASS} ${monthCollapsed ? MAP_TIMELINE_COLLAPSED_CLASS : ''}`}
                                   aria-hidden={monthCollapsed}
                                 >
                                   <div className="grid min-h-0 gap-1 overflow-hidden">
@@ -528,7 +549,7 @@ const MapPage = () => {
                                         key={point.mapPointId}
                                         title={point.title}
                                         tabIndex={monthCollapsed || yearCollapsed ? -1 : 0}
-                                        className={`map-timeline-entry group relative flex w-full min-w-0 max-w-full cursor-pointer items-center gap-2.5 rounded-xl border-0 px-2 py-2 text-left font-[inherit] transition ${activePointId === point.mapPointId ? 'bg-[#f8e7e3] text-[#8f3f38] shadow-[inset_3px_0_0_#d9685e] dark:bg-[#4a2927] dark:text-[#ffc4bc]' : 'bg-transparent hover:bg-[rgba(39,118,111,0.08)] hover:text-[#1f625d] dark:hover:bg-[rgba(121,185,175,0.13)] dark:hover:text-[#b8e0d9]'}`}
+                                        className={`contain-[layout_paint_style] group relative flex w-full min-w-0 max-w-full cursor-pointer items-center gap-2.5 rounded-xl border-0 px-2 py-2 text-left font-[inherit] transition ${activePointId === point.mapPointId ? 'bg-[#f8e7e3] text-[#8f3f38] shadow-[inset_3px_0_0_#d9685e] dark:bg-[#4a2927] dark:text-[#ffc4bc]' : 'bg-transparent hover:bg-[rgba(39,118,111,0.08)] hover:text-[#1f625d] dark:hover:bg-[rgba(121,185,175,0.13)] dark:hover:text-[#b8e0d9]'}`}
                                         onClick={() => focusMapPoint(point)}
                                       >
                                         <span className="w-7 shrink-0 text-[11px] opacity-55">

@@ -33,7 +33,7 @@ const UiModal = ({
         size={size}
         placement="center"
         scroll="inside"
-        className={`modal-center-layout ${containerClassName}`}
+        className={`justify-center ${containerClassName}`}
       >
         <Modal.Dialog className={dialogClassName}>
           <Modal.CloseTrigger aria-label="关闭">

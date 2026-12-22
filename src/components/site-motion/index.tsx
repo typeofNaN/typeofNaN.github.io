@@ -16,7 +16,7 @@ const SiteMotion = () => {
           (entries) => {
             entries.forEach((entry) => {
               if (!entry.isIntersecting) return
-              entry.target.classList.add('is-visible')
+              entry.target.setAttribute('data-visible', 'true')
               revealObserver?.unobserve(entry.target)
             })
           },
@@ -27,7 +27,7 @@ const SiteMotion = () => {
       document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element) => {
         if (observed.has(element)) return
         observed.add(element)
-        if (reduceMotion) element.classList.add('is-visible')
+        if (reduceMotion) element.setAttribute('data-visible', 'true')
         else revealObserver?.observe(element)
       })
     }
@@ -60,7 +60,19 @@ const SiteMotion = () => {
     }
   }, [pathname])
 
-  return <div className="site-pointer-glow" aria-hidden="true" />
+  return (
+    <div
+      className={[
+        'pointer-events-none fixed top-0 left-0 z-[80] h-[360px] w-[360px]',
+        'opacity-[var(--pointer-opacity)] transition-opacity duration-300 ease-[ease]',
+        '[transform:translate3d(calc(var(--pointer-x)-50%),calc(var(--pointer-y)-50%),0)]',
+        'bg-[radial-gradient(circle,rgba(77,159,146,0.1),transparent_68%)] mix-blend-multiply',
+        'dark:bg-[radial-gradient(circle,rgba(121,185,175,0.12),transparent_68%)] dark:mix-blend-screen',
+        '[@media(hover:none),(pointer:coarse)]:hidden',
+      ].join(' ')}
+      aria-hidden="true"
+    />
+  )
 }
 
 export default SiteMotion

@@ -8,6 +8,7 @@ import AlbumBook from '@/src/components/album-book'
 import MediaLightbox from '@/src/components/media-lightbox'
 import UiModal from '@/src/components/ui-modal'
 import { OssHost } from '@/src/constants'
+import { PAGE_INTRO_CLASS, REVEAL_CLASS } from '@/src/constants/reveal'
 import { PhotoAlbumApi } from '@/src/service'
 
 const Album = () => {
@@ -88,7 +89,7 @@ const Album = () => {
     <div className="mx-auto flex min-h-[calc(100vh-121px)] w-full max-w-[1280px] flex-col px-5 pt-10 pb-20 sm:px-8 lg:px-10">
       <header
         data-reveal
-        className="page-intro reveal-up mb-12 grid grid-cols-[1fr_auto] items-end border-b border-[var(--site-border)] pb-8 max-md:grid-cols-1"
+        className={`${PAGE_INTRO_CLASS} ${REVEAL_CLASS} mb-12 grid grid-cols-[1fr_auto] items-end border-b border-[var(--site-border)] pb-8 max-md:grid-cols-1`}
       >
         <div>
           <h1 className="font-serif text-[46px] leading-none font-semibold tracking-[-.04em]">
@@ -109,17 +110,27 @@ const Album = () => {
           key={photoAlbum.photoAlbumId}
           data-reveal
           style={{ '--reveal-delay': `${Math.min(index, 4) * 70}ms` } as CSSProperties}
-          className="album-row reveal-up group grid cursor-pointer grid-cols-[48px_minmax(280px,460px)_minmax(300px,1fr)] gap-7 border-b border-[var(--site-border)] px-3 py-5 select-none max-md:grid-cols-[36px_1fr] max-md:gap-4 sm:px-5"
+          className={`${REVEAL_CLASS} group grid cursor-pointer grid-cols-[48px_minmax(280px,460px)_minmax(300px,1fr)] gap-7 border-b border-[var(--site-border)] px-3 py-5 select-none transition-[opacity,transform,background-color,box-shadow] duration-[720ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:z-1 hover:bg-[var(--site-surface-soft)] hover:shadow-[0_14px_34px_rgba(29,54,48,0.06)] hover:translate-x-1.5 max-md:grid-cols-[36px_1fr] max-md:gap-4 sm:px-5`}
           onClick={() => handleClickAlbum(photoAlbum)}
         >
           <span className="border-r border-[var(--site-border)] pt-2 text-xs tracking-[.14em] text-[var(--site-accent)]">
             {String(index + 1).padStart(2, '0')}
           </span>
-          <div className="album-image-frame h-[230px] w-full overflow-hidden bg-[var(--site-surface-soft)] max-md:h-[210px]">
+          <div
+            className={[
+              'relative h-[230px] w-full overflow-hidden bg-[var(--site-surface-soft)] max-md:h-[210px]',
+              '[clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-[900ms]',
+              'ease-[cubic-bezier(0.22,1,0.36,1)] delay-[calc(var(--reveal-delay,0ms)+100ms)]',
+              'group-data-[visible=true]:[clip-path:inset(0_0_0_0)]',
+              'after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(110deg,transparent_58%,rgba(255,255,255,0.18))]',
+              'after:opacity-0 after:[transform:translateX(-30%)] after:transition-[opacity,transform]',
+              'after:duration-700 group-hover:after:opacity-100 group-hover:after:[transform:translateX(20px)]',
+            ].join(' ')}
+          >
             <img
               src={OssHost + photoAlbum.cover.split('|').filter(Boolean)[0]}
               alt={photoAlbum.photoAlbumName}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover [transform:scale(1.035)] transition-[transform,filter] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:[transform:scale(1.075)] group-hover:[filter:saturate(1.06)_contrast(1.02)]"
             />
           </div>
           <div className="flex min-w-0 grow flex-col py-2 max-md:col-span-2 max-md:pl-10">

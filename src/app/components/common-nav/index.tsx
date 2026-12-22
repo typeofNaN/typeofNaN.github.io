@@ -69,7 +69,9 @@ const CommonNav: React.FC = () => {
           key={link}
           target={target}
           className={[
-            'site-nav-link relative flex h-[40px] items-center gap-2 rounded-md px-[9px] text-[15px] text-[var(--site-muted)] hover:bg-[var(--site-surface-soft)] hover:text-[var(--site-foreground)] sm:px-[13px]',
+            'relative flex h-[40px] items-center gap-2 rounded-md px-[9px] text-[15px] text-[var(--site-muted)] hover:bg-[var(--site-surface-soft)] hover:text-[var(--site-foreground)] sm:px-[13px]',
+            'transition-[color,background-color,transform] duration-[260ms] ease-[ease] hover:-translate-y-0.5',
+            '[&_svg]:transition-[transform] [&_svg]:duration-[280ms] [&_svg]:ease-[ease] hover:[&_svg]:scale-[1.08] hover:[&_svg]:-rotate-3',
             isActive(link) ? 'bg-[var(--site-accent-soft)] text-[var(--site-accent)]' : '',
           ].join(' ')}
         >
