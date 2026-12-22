@@ -36,12 +36,21 @@ const OpeningIntro = () => {
   const [mounted, setMounted] = useState(true)
 
   useEffect(() => {
-    // 尊重系统的「减少动态效果」设置，直接跳过开场动画
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const root = document.documentElement
+    // 首帧守卫跳过（站内整页跳转 / 前进后退）或本次会话已播过，直接卸载
+    if (root.dataset.intro === 'skip' || root.dataset.intro === 'done') {
       setMounted(false)
       return
     }
 
+    // 尊重系统的「减少动态效果」设置，直接跳过开场动画
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.dataset.intro = 'done'
+      setMounted(false)
+      return
+    }
+
+    const mountedAt = performance.now()
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
@@ -57,8 +66,8 @@ const OpeningIntro = () => {
       screenAnim && screenAnim.startTime != null && screenAnim.playState !== 'finished'
         ? toMillis(screenAnim.startTime)
         : null
-    const elapsed =
-      animationStart == null ? INTRO_DURATION : Math.max(0, currentTime - animationStart)
+    // 找不到动画说明样式尚未应用，不能当作已播完，按完整时长兜底等待
+    const elapsed = animationStart == null ? 0 : Math.max(0, currentTime - animationStart)
     const remaining = Math.max(0, INTRO_DURATION - elapsed)
 
     let ended = false
@@ -79,6 +88,7 @@ const OpeningIntro = () => {
       window.clearTimeout(timer)
       window.clearTimeout(dismissTimer)
       document.body.style.overflow = previousOverflow
+      root.dataset.intro = 'done'
       setMounted(false)
     }
 
@@ -94,7 +104,10 @@ const OpeningIntro = () => {
       window.clearTimeout(timer)
       document.body.style.overflow = previousOverflow
       setClosing(true)
-      dismissTimer = window.setTimeout(() => setMounted(false), DISMISS_DURATION)
+      dismissTimer = window.setTimeout(() => {
+        root.dataset.intro = 'done'
+        setMounted(false)
+      }, DISMISS_DURATION)
     }
 
     timer = window.setTimeout(finish, remaining)
@@ -108,6 +121,8 @@ const OpeningIntro = () => {
       window.clearTimeout(timer)
       window.clearTimeout(dismissTimer)
       document.body.style.overflow = previousOverflow
+      // 非 StrictMode 的立即重挂载，而是播放中途因路由切换被卸载：标记已播，避免重播
+      if (performance.now() - mountedAt > 500) root.dataset.intro = 'done'
     }
   }, [])
 

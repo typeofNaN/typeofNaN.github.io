@@ -6,6 +6,7 @@ import LoveHeart from '@/src/components/heart-animate'
 import ThemeProvider from '@/src/components/theme-provider'
 import SiteMotion from '@/src/components/site-motion'
 import OpeningIntro from '@/src/components/opening-intro'
+import { INTRO_GUARD_SCRIPT } from '@/src/components/opening-intro/guard'
 import PwaRegister from '@/src/components/pwa-register'
 import { buildDomainGuardScript } from '@/src/utils/domain-guard'
 import './globals.css'
@@ -32,6 +33,8 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => (
       {process.env.NODE_ENV === 'production' && (
         <script id="domain-guard" dangerouslySetInnerHTML={{ __html: buildDomainGuardScript() }} />
       )}
+      {/* 与开场动画同步的首帧守卫：站内整页跳转 / 前进后退时不播放 */}
+      <script id="intro-guard" dangerouslySetInnerHTML={{ __html: INTRO_GUARD_SCRIPT }} />
     </head>
     <body>
       <OpeningIntro />
