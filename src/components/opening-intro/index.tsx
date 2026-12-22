@@ -1,12 +1,12 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { INTRO_STROKES, INTRO_VIEW_BOX } from './glyphs'
+import { CSSProperties, useEffect, useRef, useState } from 'react'
+import { INTRO_STROKES, INTRO_STROKE_TIMINGS, INTRO_VIEW_BOX } from './glyphs'
 import './intro.css'
 
-/** 与 globals.css 中 intro-screen 动画总时长保持一致（毫秒）。 */
+/** 与 intro-screen 动画总时长保持一致（毫秒）。 */
 const INTRO_DURATION = 5000
-/** 点击快速关闭时，与 globals.css 中 intro-dismiss 动画时长保持一致（毫秒）。 */
+/** 点击快速关闭时，与 intro-dismiss 动画时长保持一致（毫秒）。 */
 const DISMISS_DURATION = 180
 
 const [viewBoxX, , viewBoxWidth] = INTRO_VIEW_BOX.split(' ').map(Number)
@@ -27,11 +27,11 @@ const RAINBOW_STOPS = [
  * 开场动画：黑底 + iPhone 风格彩色手写体 typeofNaN 逐笔书写，5 秒后淡出；
  * 播放期间任意点击 / 触摸 / 按键可立即快速关闭。
  * 每条 path 就是一笔，用 stroke-dashoffset 让笔画可见地一笔一笔写出来。
+ * 书写时长与延时在 SSR 阶段就以 CSS 变量输出，动画从首帧立即开始，不等待 JS 水合；
  * 放在 RootLayout 中，客户端路由切换时不重新挂载，只在整页进入 / 刷新时播放。
  */
 const OpeningIntro = () => {
-  const svgRef = useRef<SVGSVGElement>(null)
-  const [writing, setWriting] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
   const [closing, setClosing] = useState(false)
   const [mounted, setMounted] = useState(true)
 
@@ -42,20 +42,24 @@ const OpeningIntro = () => {
       return
     }
 
-    // 按笔画长度换算书写时长，保持运笔速度一致；放慢运笔、减少重叠，让每笔看得清楚。
-    let elapsed = 0
-    svgRef.current?.querySelectorAll<SVGPathElement>('.intro-stroke').forEach((path) => {
-      const length = Math.ceil(path.getTotalLength())
-      const duration = Math.min(700, Math.max(265, Math.round(length * 2.4)))
-      path.style.setProperty('--stroke-length', `${length}`)
-      path.style.setProperty('--stroke-duration', `${duration}ms`)
-      path.style.setProperty('--stroke-delay', `${elapsed}ms`)
-      elapsed += duration * 0.76
-    })
-    setWriting(true)
-
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+
+    // CSS 动画在首帧就已启动，按 intro-screen 的实际起点推算剩余时间，
+    // 避免水合较慢时滚动锁比画面多留一两秒。
+    const screenAnim = containerRef.current?.getAnimations().find(
+      (animation) => 'animationName' in animation && animation.animationName === 'intro-screen',
+    )
+    // Web Animations 的 currentTime / startTime 可能是 CSSNumberish，这里只取数值毫秒
+    const toMillis = (value: unknown) => (typeof value === 'number' ? value : 0)
+    const currentTime = toMillis(document.timeline?.currentTime)
+    const animationStart =
+      screenAnim && screenAnim.startTime != null && screenAnim.playState !== 'finished'
+        ? toMillis(screenAnim.startTime)
+        : null
+    const elapsed =
+      animationStart == null ? INTRO_DURATION : Math.max(0, currentTime - animationStart)
+    const remaining = Math.max(0, INTRO_DURATION - elapsed)
 
     let ended = false
     let timer = 0
@@ -64,6 +68,7 @@ const OpeningIntro = () => {
     const detach = () => {
       window.removeEventListener('pointerdown', dismiss)
       window.removeEventListener('keydown', dismiss)
+      containerRef.current?.removeEventListener('animationend', onAnimationEnd)
     }
 
     // 正常播完：组件只是返回 null 并未真正卸载，需在此主动解锁滚动
@@ -77,6 +82,10 @@ const OpeningIntro = () => {
       setMounted(false)
     }
 
+    const onAnimationEnd = (event: AnimationEvent) => {
+      if (event.animationName === 'intro-screen') finish()
+    }
+
     // 点击快速关闭：立刻解锁滚动并触发短淡出，结束后移除遮罩
     const dismiss = () => {
       if (ended) return
@@ -88,7 +97,8 @@ const OpeningIntro = () => {
       dismissTimer = window.setTimeout(() => setMounted(false), DISMISS_DURATION)
     }
 
-    timer = window.setTimeout(finish, INTRO_DURATION)
+    timer = window.setTimeout(finish, remaining)
+    containerRef.current?.addEventListener('animationend', onAnimationEnd)
     // pointerdown 同时覆盖鼠标与触摸，响应比 click 更早；keydown 方便键盘跳过
     window.addEventListener('pointerdown', dismiss, { passive: true })
     window.addEventListener('keydown', dismiss, { passive: true })
@@ -105,20 +115,16 @@ const OpeningIntro = () => {
 
   return (
     <div
+      ref={containerRef}
       className={[
-        'opening-intro group fixed inset-0 z-[9999] grid place-items-center bg-[#050505] motion-reduce:hidden',
-        /* 兜底：脚本异常时 10 秒后强制隐藏，避免黑屏卡住页面 */
-        'data-[state=idle]:animate-[intro-failsafe_10000ms_steps(1,end)_both]',
-        /* 水合完成后正式开始 5 秒动画 */
-        'data-[state=writing]:animate-[intro-screen_5000ms_linear_both]',
-        /* 点击快速关闭：短淡出即退场 */
+        'opening-intro fixed inset-0 z-[9999] grid place-items-center bg-[#050505] motion-reduce:hidden',
+        'animate-[intro-screen_5000ms_linear_both]',
         'data-[state=closing]:pointer-events-none data-[state=closing]:animate-[intro-dismiss_180ms_ease-out_forwards]',
       ].join(' ')}
-      data-state={closing ? 'closing' : writing ? 'writing' : 'idle'}
+      data-state={closing ? 'closing' : 'playing'}
       aria-hidden="true"
     >
       <svg
-        ref={svgRef}
         className="h-auto w-[min(78vw,680px)] overflow-visible"
         viewBox={INTRO_VIEW_BOX}
       >
@@ -136,19 +142,28 @@ const OpeningIntro = () => {
             ))}
           </linearGradient>
         </defs>
-        {INTRO_STROKES.map((d, index) => (
-          <path
-            key={index}
-            className={[
-              'fill-none stroke-[6] [stroke-linecap:round] [stroke-linejoin:round]',
-              '[stroke-dasharray:var(--stroke-length,2000)] [stroke-dashoffset:var(--stroke-length,2000)]',
-              'group-data-[state=writing]:animate-[intro-write_var(--stroke-duration,200ms)_cubic-bezier(0.35,0,0.25,1)_var(--stroke-delay,0ms)_both]',
-              'group-data-[state=closing]:animate-[intro-write_var(--stroke-duration,200ms)_cubic-bezier(0.35,0,0.25,1)_var(--stroke-delay,0ms)_both]',
-            ].join(' ')}
-            d={d}
-            stroke="url(#intro-rainbow)"
-          />
-        ))}
+        {INTRO_STROKES.map((d, index) => {
+          const [length, delay, duration] = INTRO_STROKE_TIMINGS[index]
+          return (
+            <path
+              key={index}
+              className={[
+                'intro-stroke fill-none stroke-[6] [stroke-linecap:round] [stroke-linejoin:round]',
+                '[stroke-dasharray:var(--stroke-length,2000)] [stroke-dashoffset:var(--stroke-length,2000)]',
+                'animate-[intro-write_var(--stroke-duration,200ms)_cubic-bezier(0.35,0,0.25,1)_var(--stroke-delay,0ms)_both]',
+              ].join(' ')}
+              style={
+                {
+                  '--stroke-length': length,
+                  '--stroke-duration': `${duration}ms`,
+                  '--stroke-delay': `${delay}ms`,
+                } as CSSProperties
+              }
+              d={d}
+              stroke="url(#intro-rainbow)"
+            />
+          )
+        })}
       </svg>
     </div>
   )
