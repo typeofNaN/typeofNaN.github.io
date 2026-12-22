@@ -10,7 +10,9 @@
  * 更新策略：安装后不立即接管，等待页面调用 postMessage('SKIP_WAITING') 再激活。
  */
 
-const CACHE_VERSION = 'v1'
+// 版本号由 scripts/stamp-sw.mjs 在构建时注入为构建时间戳（形如 20261222T195200）。
+// 源文件保留占位符；若直接以开发方式访问未构建的 sw.js，占位符仅作字符串占位，不影响逻辑。
+const CACHE_VERSION = '__BUILD_VERSION__'
 const CACHE_NAME = `typeofnan-${CACHE_VERSION}`
 const SHELL = [
   '/',
