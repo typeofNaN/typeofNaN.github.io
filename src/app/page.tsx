@@ -3,7 +3,7 @@
 import { useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { Avatar } from '@heroui/react'
-import { ArrowRight, MapPin, Images, FolderKanban } from 'lucide-react'
+import { ArrowRight, MapPin, Images, FolderKanban, MessageCircle } from 'lucide-react'
 import Typeit from 'typeit-react'
 import { SkillPackList, LifeTrajectory, OssHost } from '@/src/constants'
 import { Icon } from '@/src/components/local-icon'
@@ -246,7 +246,7 @@ const Home = () => {
 
         <nav
           data-reveal
-          className="reveal-up grid grid-cols-3 py-[42px] max-[800px]:grid-cols-1"
+          className="reveal-up grid grid-cols-4 py-[42px] max-[800px]:grid-cols-1"
           aria-label="探索更多"
         >
           {[
@@ -268,11 +268,17 @@ const Home = () => {
               title: '翻翻相册',
               detail: 'PHOTOS · 定格生活中的美好',
             },
+            {
+              href: '/guestbook',
+              icon: MessageCircle,
+              title: '留言互动',
+              detail: 'GUESTBOOK · 留下你的只言片语',
+            },
           ].map(({ href, icon: DestinationIcon, title, detail }, index) => (
             <Link
               key={href}
               href={href}
-              className={`destination-link flex min-h-[92px] items-center gap-5 border-[var(--site-border)] px-9 max-[800px]:border-b max-[800px]:px-0 max-[800px]:py-6 ${index < 2 ? 'border-r max-[800px]:border-r-0' : ''} ${index === 0 ? 'pl-0' : ''}`}
+              className={`destination-link flex min-h-[92px] items-center gap-5 border-[var(--site-border)] px-9 max-[800px]:border-b max-[800px]:px-0 max-[800px]:py-6 ${index < 3 ? 'border-r max-[800px]:border-r-0' : ''} ${index === 0 ? 'pl-0' : ''}`}
             >
               <DestinationIcon
                 className="h-[42px] w-[42px] text-[var(--site-accent)]"

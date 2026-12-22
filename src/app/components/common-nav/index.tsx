@@ -44,6 +44,12 @@ const navList: NavLink[] = [
     icon: 'solar:album-bold',
     target: '_self',
   },
+  {
+    label: '留言',
+    link: '/guestbook',
+    icon: 'ri:message-line',
+    target: '_self',
+  },
 ]
 
 const CommonNav: React.FC = () => {

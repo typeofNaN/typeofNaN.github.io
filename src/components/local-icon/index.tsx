@@ -15,6 +15,7 @@ import {
   Sun,
   Gift,
   Wrench,
+  MessageCircle,
 } from 'lucide-react'
 import type { ComponentProps, CSSProperties } from 'react'
 
@@ -42,6 +43,7 @@ const icons = {
   'ri:blogger-line': NotebookPen,
   'ri:github-fill': SiGithub,
   'ri:history-line': History,
+  'ri:message-line': MessageCircle,
   'solar:album-bold': Album,
 } as const
 
