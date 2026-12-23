@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_AUTHOR_NAME: packageJson.author.name,
     NEXT_PUBLIC_GITHUB_LINK: packageJson.author.url,
+    NEXT_PUBLIC_NPM_USERNAME: 'typeofnan',
+    NEXT_PUBLIC_GITEE_USERNAME: 'typeofnan',
   },
   webpack(config, { isServer }) {
     if (!isServer) {

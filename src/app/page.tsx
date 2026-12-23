@@ -10,6 +10,7 @@ import { Icon } from '@/src/components/local-icon'
 import HeroArtScene from '@/src/components/hero-three-scene'
 import WechatApplet from '../components/wechat-applet'
 import GithubContributions from '@/src/components/github-contributions'
+import OpenSourceStats from '@/src/components/open-source-stats'
 import { REVEAL_CLASS, REVEAL_DELAY } from '@/src/constants/reveal'
 
 const GITHUB_URL = process.env.NEXT_PUBLIC_GITHUB_LINK || 'https://github.com/typeofNaN'
@@ -46,7 +47,7 @@ const getHelloStr = () => {
 
 const typeitOptions = {
   strings: [
-    `Hello，${getHelloStr()}！我是 typeofNaN，一名软件开发工程师。欢迎来到我的个人空间。这里展示了一些我的足迹、博客、项目、生活。如你所见，我有着还不错的设计灵感和编码能力，我会经常在Github上开源一些「有用」或「没用」的小物件。如果有些输出恰好帮助了你，也期待你的Follow和Star。茫茫人海，很幸运，在这里，遇见你 ❤️`,
+    `Hello，${getHelloStr()}！我是 typeofNaN，一名软件开发工程师。欢迎来到我的个人空间。这里展示了一些我的足迹、博客、项目、生活。如你所见，我有着还不错的设计灵感和编码能力，我会经常在 Github 上开源一些「有用」或「没用」的小物件。如果有些输出恰好帮助了你，也期待你的 Follow 和 Star。茫茫人海，很幸运，在这里，遇见你 ❤️`,
   ],
   lifeLike: true,
   speed: 120,
@@ -165,11 +166,13 @@ const Home = () => {
           </p>
           <Typeit
             options={typeitOptions}
-            className="block text-lg leading-[1.85] text-[var(--site-foreground)] italic max-sm:text-base"
+            className="block text-base leading-[1.85] text-[var(--site-foreground)] italic opacity-[80]"
           />
         </section>
 
         <GithubContributions />
+
+        <OpenSourceStats />
 
         <section
           data-reveal
