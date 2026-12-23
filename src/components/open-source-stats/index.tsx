@@ -80,7 +80,8 @@ const PLATFORMS: PlatformDef[] = [
     title: '我在 Gitee',
     href: `https://gitee.com/${GITEE_USERNAME}`,
     logo: SiGitee,
-    logoClass: 'text-[var(--site-accent)]',
+    // Gitee 官方品牌红；暗色背景下提亮一档保证对比度
+    logoClass: 'text-[#c71d23] [.dark_&]:text-[#ef5350]',
     metrics: [
       { icon: FolderGit2, label: '共维护', unit: '个开源项目', get: (data) => data.gitee?.repos },
       { icon: Star, label: '共获得', unit: '个 star', get: (data) => data.gitee?.stars },
