@@ -221,6 +221,23 @@ const MapPage = () => {
       }
       const points = data || []
       setMapPointList(points)
+
+      // 支持 RSS/外链深链 /map?point=<id>：定位并打开对应足迹
+      const requestedPointId = Number(new URLSearchParams(window.location.search).get('point'))
+      if (requestedPointId) {
+        const target = points.find((point) => point.mapPointId === requestedPointId)
+        if (target) {
+          setActivePointId(target.mapPointId)
+          setSelected(target)
+          map.flyTo({
+            center: [Number(target.longitude), Number(target.latitude)],
+            zoom: Math.max(map.getZoom(), 13),
+            duration: 1200,
+            essential: true,
+          })
+        }
+      }
+
       map.addSource('map-points', {
         type: 'geojson',
         cluster: true,

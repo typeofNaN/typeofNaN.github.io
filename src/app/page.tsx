@@ -151,6 +151,16 @@ const Home = () => {
               >
                 <Icon icon="mynaui:envelope" fontSize={24} />
               </Link>
+              <Link
+                href="/feed.xml"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="RSS 订阅"
+                className={SOCIAL_LINK_CLASS}
+                title="RSS 订阅"
+              >
+                <Icon icon="ri:rss-line" fontSize={24} />
+              </Link>
             </div>
           </div>
         </div>

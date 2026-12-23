@@ -28,6 +28,8 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => (
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       <meta name="apple-mobile-web-app-title" content="typeofNaN" />
+      {/* RSS 订阅源：构建期由 scripts/generate-feed.mjs 生成 */}
+      <link rel="alternate" type="application/rss+xml" title="typeofNaN" href="/feed.xml" />
       {/* 原生内联脚本：HTML 解析阶段立即同步执行，不依赖 Next.js 客户端 JS 加载。
           仅生产环境注入；非法域名在页面渲染前跳回官方域名，开发环境不限制。 */}
       {process.env.NODE_ENV === 'production' && (

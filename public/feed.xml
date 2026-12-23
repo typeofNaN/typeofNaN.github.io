@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>typeofNaN · 时光与代码</title>
+    <link>https://typeofnan.cn</link>
+    <description>软件开发工程师，记录代码、项目与生活。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 23 Dec 2026 12:18:10 GMT</lastBuildDate>
+    <atom:link href="https://typeofnan.cn/feed.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://typeofnan.cn/icons/icon-192.png</url>
+      <title>typeofNaN</title>
+      <link>https://typeofnan.cn</link>
+    </image>
+    <item>
+      <title>白云山-故地重游</title>
+      <link>https://typeofnan.cn/map?point=125</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:125</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：白云山-故地重游。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/12/f278efdf-79ef-4657-9b82-254b255927d6.jpg" alt="白云山-故地重游" /></p>]]></description>
+    </item>
+    <item>
+      <title>岁时有诗 - 2027诗词日历 · 项目</title>
+      <link>https://typeofnan.cn/project?id=68</link>
+      <guid isPermaLink="false">urn:typeofnan:project:68</guid>
+      <pubDate>Thu, 26 Nov 2026 06:17:13 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一日一诗，四季皆景。2027 年静态诗词日历，采用 React、TypeScript、Vite、Tailwind CSS 和 pnpm。无服务器、登录或数据库；收藏与偏好保存在当前浏览器。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/b4ec27ca-6fea-4b9f-bbec-c7d106f8455c.png" alt="岁时有诗 - 2027诗词日历" /></p>]]></description>
+    </item>
+    <item>
+      <title>乐芙双子星</title>
+      <link>https://typeofnan.cn/map?point=117</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:117</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：乐芙双子星。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/12/e0cb3c3f-f35b-4742-8608-a8783a80aa72.jpg" alt="乐芙双子星" /></p>]]></description>
+    </item>
+    <item>
+      <title>流花湖公园</title>
+      <link>https://typeofnan.cn/map?point=115</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:115</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：流花湖公园。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/11/c6388bd4-da23-412b-8419-d8f2a2f412f5.jpg" alt="流花湖公园" /></p>]]></description>
+    </item>
+    <item>
+      <title>SoundBloom · 声生 · 项目</title>
+      <link>https://typeofnan.cn/project?id=67</link>
+      <guid isPermaLink="false">urn:typeofnan:project:67</guid>
+      <pubDate>Thu, 19 Nov 2026 07:34:48 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>把一段声音变成一幅画。SoundBloom 是一个浏览器里的声音艺术工作室，可根据音频的振幅变化生成花瓣、粒子、山脊等图形。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/5f82d7bc-c65d-400d-bc3a-c2c3eb2503dc.png" alt="SoundBloom · 声生" /></p>]]></description>
+    </item>
+    <item>
+      <title>3D球体扫雷游戏 · 项目</title>
+      <link>https://typeofnan.cn/project?id=66</link>
+      <guid isPermaLink="false">urn:typeofnan:project:66</guid>
+      <pubDate>Tue, 10 Nov 2026 13:06:23 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一个使用 Three.js、TypeScript 和 Vite 实现的完整球体扫雷游戏。棋盘由细分二十面体的对偶网格生成，标准难度包含 12 个五边形和 150 个六边形。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/4a998064-4ebc-4bc2-9efe-2400c6d35d7f.png" alt="3D球体扫雷游戏" /></p>]]></description>
+    </item>
+    <item>
+      <title>typeofNaN - Native · 项目</title>
+      <link>https://typeofnan.cn/project?id=65</link>
+      <guid isPermaLink="false">urn:typeofnan:project:65</guid>
+      <pubDate>Tue, 03 Nov 2026 15:55:46 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>typeofNaN 微信小程序的 React Native 复刻版，面向 Android 和 iOS。应用保留了小程序的 iOS 风格桌面、中文界面、OSS 资源和服务端 API，并把本地工具迁移为原生移动端页面</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/4f3eb0ea-a251-43ad-9036-5d47be8b79b4.png" alt="typeofNaN - Native" /></p>]]></description>
+    </item>
+    <item>
+      <title>教师个人工作台 · 项目</title>
+      <link>https://typeofnan.cn/project?id=64</link>
+      <guid isPermaLink="false">urn:typeofnan:project:64</guid>
+      <pubDate>Tue, 03 Nov 2026 15:48:46 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一款本地优先的任课教师桌面工作台：课表与调课、教学进度、可视化课堂、作业登记、成绩录入与分析、AI 备课助手，全部数据保存在本机 JSON 文件中，支持一键导出 / 导入迁移。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/ad5044b5-0bfe-461a-8db8-bfef638a635c.png" alt="教师个人工作台" /></p>]]></description>
+    </item>
+    <item>
+      <title>在广州吃上了老三样</title>
+      <link>https://typeofnan.cn/map?point=116</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:116</guid>
+      <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：在广州吃上了老三样。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/11/0b22e1f8-b9ec-4296-9992-fb15ae787e92.jpg" alt="在广州吃上了老三样" /></p>]]></description>
+    </item>
+    <item>
+      <title>麓湖公园</title>
+      <link>https://typeofnan.cn/map?point=118</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:118</guid>
+      <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：麓湖公园。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/12/12fb868d-7d47-4d09-8bfb-c15d500d0039.jpeg" alt="麓湖公园" /></p>]]></description>
+    </item>
+    <item>
+      <title>Air String - 空气弦 · 项目</title>
+      <link>https://typeofnan.cn/project?id=63</link>
+      <guid isPermaLink="false">urn:typeofnan:project:63</guid>
+      <pubDate>Wed, 21 Oct 2026 14:41:51 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一个运行在浏览器中的双手手势虚拟吉他。打开网页并授权摄像头后，用户可以在镜像画面的左侧选择和弦，通过右手“握拳后张开”完成拨弦，无需安装客户端或连接外部乐器。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/5a7cc705-0121-4352-a525-5e908c3e6fdd.png" alt="Air String - 空气弦" /></p>]]></description>
+    </item>
+    <item>
+      <title>artify-js · 项目</title>
+      <link>https://typeofnan.cn/project?id=62</link>
+      <guid isPermaLink="false">urn:typeofnan:project:62</guid>
+      <pubDate>Thu, 15 Oct 2026 09:51:44 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一个面向现代浏览器的纯 TypeScript 图片艺术化库。图片只在本地通过 Canvas 2D 和 Web Worker 处理，不上传服务器、不调用 AI，也没有按次生成费用。
+
+它不是一组简单的 CSS 滤镜：油画、水彩、印象派和动漫风格使用多尺度绘画渲染器，在独立画布上从大笔触到小笔触重新绘制；水彩继续叠加颜料沉积和纸纹模拟，素描使用反相模糊与颜色减淡，并提供可组合的底层处理管线。
+
+绘画渲染器先用大笔触概括天空、树木和道路，再比较画布与输入图像，只在误差明显的位置补充中、小笔触。局部梯度决定笔触方向，最细一层读取原始像素，用于找回电线、车辆和人物等高反差结构。水彩使用非周期纸纹及颜料浓度控制，避免整张图覆盖黑边或规则条纹；动漫预设取消逐 RGB 通道硬量化，保留天空渐变和自然色相。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/5674b16c-f7a0-475d-92f2-99eaf77ca375.png" alt="artify-js" /></p>]]></description>
+    </item>
+    <item>
+      <title>黄昏日落</title>
+      <link>https://typeofnan.cn/map?point=107</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:107</guid>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：黄昏日落。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/10/2dc87ca8-20c3-499e-bed6-52a27550b285.jpg" alt="黄昏日落" /></p>]]></description>
+    </item>
+    <item>
+      <title>老家那碗嗦粉，美味</title>
+      <link>https://typeofnan.cn/map?point=110</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:110</guid>
+      <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：老家那碗嗦粉，美味。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/10/36d5d399-d44c-4ba4-a286-aa03757374f4.jpg" alt="老家那碗嗦粉，美味" /></p>]]></description>
+    </item>
+    <item>
+      <title>我就会舞你两下</title>
+      <link>https://typeofnan.cn/map?point=109</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:109</guid>
+      <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：我就会舞你两下。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/10/e04c5732-2ff5-4d3f-8a47-b08cb130a2e9.jpg" alt="我就会舞你两下" /></p>]]></description>
+    </item>
+    <item>
+      <title>增城白水寨</title>
+      <link>https://typeofnan.cn/map?point=106</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:106</guid>
+      <pubDate>Sat, 26 Sep 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：增城白水寨。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/09/40bdbd24-4ac1-487d-8a6c-e97fb14f3314.jpg" alt="增城白水寨" /></p>]]></description>
+    </item>
+    <item>
+      <title>幸运彩票 · 项目</title>
+      <link>https://typeofnan.cn/project?id=61</link>
+      <guid isPermaLink="false">urn:typeofnan:project:61</guid>
+      <pubDate>Thu, 17 Sep 2026 13:52:09 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>双色球、大乐透随机选号、历史开奖数据查询与号码统计工具。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/e6f37156-e645-4866-a0e5-738274d5b751.png" alt="幸运彩票" /></p>]]></description>
+    </item>
+    <item>
+      <title>地球另一端 · 项目</title>
+      <link>https://typeofnan.cn/project?id=60</link>
+      <guid isPermaLink="false">urn:typeofnan:project:60</guid>
+      <pubDate>Thu, 17 Sep 2026 09:32:13 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/48b289c0-47dd-48e7-ad4f-49c609a18b77.png" alt="地球另一端" /></p>]]></description>
+    </item>
+    <item>
+      <title>Device Room · 项目</title>
+      <link>https://typeofnan.cn/project?id=59</link>
+      <guid isPermaLink="false">urn:typeofnan:project:59</guid>
+      <pubDate>Wed, 09 Sep 2026 14:24:20 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>纯静态多设备网页预览器，使用 **React + TypeScript + Tailwind CSS + Vite**。没有服务端、浏览器引擎、API 或代理服务。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/4dca7a7a-9aa3-4d82-82b5-bfa9db19cbb6.png" alt="Device Room" /></p>]]></description>
+    </item>
+    <item>
+      <title>老男孩 · 项目</title>
+      <link>https://typeofnan.cn/project?id=58</link>
+      <guid isPermaLink="false">urn:typeofnan:project:58</guid>
+      <pubDate>Wed, 02 Sep 2026 12:46:11 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一眨眼来到了而立之年，写一些文档，来记录记录那些曾走过的路，遇到的人。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/127a8450-95a0-478c-b079-92311814d38f.png" alt="老男孩" /></p>]]></description>
+    </item>
+    <item>
+      <title>vitepress-api-docs · 项目</title>
+      <link>https://typeofnan.cn/project?id=57</link>
+      <guid isPermaLink="false">urn:typeofnan:project:57</guid>
+      <pubDate>Wed, 02 Sep 2026 12:42:51 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>基于 VitePress 构建的 API 接口文档项目，支持搜索和在线调试功能。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/3aa3f26d-9c93-48b8-83ed-92876f1e27cb.png" alt="vitepress-api-docs" /></p>]]></description>
+    </item>
+    <item>
+      <title>相册 · 白水寨</title>
+      <link>https://typeofnan.cn/album</link>
+      <guid isPermaLink="false">urn:typeofnan:photo-album:12</guid>
+      <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
+      <category>相册</category>
+      <description><![CDATA[<p>白水寨爬山玩水</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/09/1f9215a2-da14-4caf-8721-a77680f5d11a.jpg" alt="白水寨" /></p>]]></description>
+    </item>
+    <item>
+      <title>iFanzy-管理后台 · 项目</title>
+      <link>https://typeofnan.cn/project?id=56</link>
+      <guid isPermaLink="false">urn:typeofnan:project:56</guid>
+      <pubDate>Mon, 31 Aug 2026 10:10:18 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>iFanzy管理后台使用Vue3 + TypeScript + UnoCSS开发，管理iFanzy平台运行所需的数据。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/08/34a2b7b0-2a36-4c12-93ec-750b106fdfff.ico" alt="iFanzy-管理后台" /></p>]]></description>
+    </item>
+    <item>
+      <title>iFanzy - AI社交平台 · 项目</title>
+      <link>https://typeofnan.cn/project?id=55</link>
+      <guid isPermaLink="false">urn:typeofnan:project:55</guid>
+      <pubDate>Mon, 31 Aug 2026 10:09:01 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>该项目web端使用Vue3 + TypeScript + Tailwindcss+ Zego IM开发，APP端使用Flutter + vibe coding的模式进行开发，是一款在线的AI情感社交项目。通过文生图、文生视频、图生视频、AI聊天等模块，达到在线AI社交的功能。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/08/df2b0700-3555-4afc-b829-4dce5444239c.ico" alt="iFanzy - AI社交平台" /></p>]]></description>
+    </item>
+    <item>
+      <title>雾漫小东江</title>
+      <link>https://typeofnan.cn/map?point=29</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:29</guid>
+      <pubDate>Fri, 21 Aug 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：雾漫小东江。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/9259a32b-0fe3-4be8-b989-db02175c7cd8.mov" alt="雾漫小东江" /></p>]]></description>
+    </item>
+    <item>
+      <title>龙景峡谷</title>
+      <link>https://typeofnan.cn/map?point=30</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:30</guid>
+      <pubDate>Fri, 21 Aug 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：龙景峡谷。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/09/bcfdb563-156a-4dfd-a6f1-7f72d6328950.jpeg" alt="龙景峡谷" /></p>]]></description>
+    </item>
+    <item>
+      <title>仰天湖大草原</title>
+      <link>https://typeofnan.cn/map?point=31</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:31</guid>
+      <pubDate>Fri, 21 Aug 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：仰天湖大草原。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/a9f64df4-222c-4a50-bb59-e9b73949c9f6.MOV" alt="仰天湖大草原" /></p>]]></description>
+    </item>
+    <item>
+      <title>兜率岛上的溶洞</title>
+      <link>https://typeofnan.cn/map?point=35</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:35</guid>
+      <pubDate>Fri, 21 Aug 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：兜率岛上的溶洞。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/e61d0493-8db1-48b7-93eb-00c0b936d957.jpeg" alt="兜率岛上的溶洞" /></p>]]></description>
+    </item>
+    <item>
+      <title>夜游东江</title>
+      <link>https://typeofnan.cn/map?point=32</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:32</guid>
+      <pubDate>Thu, 20 Aug 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：夜游东江。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/60e7c395-92a1-4dfc-b1f8-d94fa937f2d3.jpeg" alt="夜游东江" /></p>]]></description>
+    </item>
+    <item>
+      <title>白廊-有风的地方</title>
+      <link>https://typeofnan.cn/map?point=33</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:33</guid>
+      <pubDate>Thu, 20 Aug 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：白廊-有风的地方。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/c776dea1-ee4f-4c31-9032-474535ef9b38.jpeg" alt="白廊-有风的地方" /></p>]]></description>
+    </item>
+    <item>
+      <title>白廊远眺</title>
+      <link>https://typeofnan.cn/map?point=34</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:34</guid>
+      <pubDate>Thu, 20 Aug 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：白廊远眺。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/18263a77-497e-41c5-9f53-0c38c4e15e26.jpeg" alt="白廊远眺" /></p>]]></description>
+    </item>
+    <item>
+      <title>我的超市？？？</title>
+      <link>https://typeofnan.cn/map?point=111</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:111</guid>
+      <pubDate>Sat, 27 Jun 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：我的超市？？？。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/10/54f450cf-0740-415e-a122-8916ea64e4c8.jpg" alt="我的超市？？？" /></p>]]></description>
+    </item>
+    <item>
+      <title>这家店的鸭腿饭很好吃</title>
+      <link>https://typeofnan.cn/map?point=1</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:1</guid>
+      <pubDate>Wed, 06 May 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：这家店的鸭腿饭很好吃。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/3ffe23a7-246e-4cba-8c43-a54a39b58c26.jpeg" alt="这家店的鸭腿饭很好吃" /></p>]]></description>
+    </item>
+    <item>
+      <title>西湖东站</title>
+      <link>https://typeofnan.cn/map?point=5</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:5</guid>
+      <pubDate>Sat, 04 Apr 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：西湖东站。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/7f9df880-e878-4b57-b794-13f1c3c049f8.jpg" alt="西湖东站" /></p>]]></description>
+    </item>
+    <item>
+      <title>日落大道</title>
+      <link>https://typeofnan.cn/map?point=88</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:88</guid>
+      <pubDate>Wed, 25 Mar 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：日落大道。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/82668159-a104-433e-9fbc-c2b8c22b6bff.jpeg" alt="日落大道" /></p>]]></description>
+    </item>
+    <item>
+      <title>汕尾冰鲜小啤酒</title>
+      <link>https://typeofnan.cn/map?point=3</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:3</guid>
+      <pubDate>Sun, 22 Mar 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：汕尾冰鲜小啤酒。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/cecff300-dbf8-4662-a635-c5b410b324a4.jpg" alt="汕尾冰鲜小啤酒" /></p>]]></description>
+    </item>
+    <item>
+      <title>海上古堡的浪</title>
+      <link>https://typeofnan.cn/map?point=4</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:4</guid>
+      <pubDate>Sun, 22 Mar 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：海上古堡的浪。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/1b29cbfb-93f4-4fe1-b4d2-d93d59562348.mp4" alt="海上古堡的浪" /></p>]]></description>
+    </item>
+    <item>
+      <title>Media Toolkit · 项目</title>
+      <link>https://typeofnan.cn/project?id=54</link>
+      <guid isPermaLink="false">urn:typeofnan:project:54</guid>
+      <pubDate>Thu, 12 Mar 2026 14:32:12 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一款基于 Electron、React 和 FFmpeg 的功能强大的多媒体处理工具。视频转换 - 支持 MP4、WebM、AVI、MOV、MKV 等格式互转，可选择编码器和质量预设；音频提取 - 从视频中提取音频，支持 MP3、AAC、WAV、FLAC 格式；视频裁剪 - 精确裁剪视频片段，保留原始质量；图片工具 - 调整图片尺寸、格式转换（支持 JPG、PNG、WebP）；图片压缩 - 支持 JPG/PNG/WebP 格式压缩，可调节压缩质量；GIF 制作 - 从视频创建 GIF 动图，支持自定义帧率和尺寸。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/2ab4011c-315d-4795-93eb-4444c1c9641f.png" alt="Media Toolkit" /></p>]]></description>
+    </item>
+    <item>
+      <title>typeofNaN - newtab · 项目</title>
+      <link>https://typeofnan.cn/project?id=53</link>
+      <guid isPermaLink="false">urn:typeofnan:project:53</guid>
+      <pubDate>Thu, 12 Mar 2026 14:27:57 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一个简洁美观的 Chrome 新标签页扩展，替换浏览器默认新标签页为清新风格的自定义页面。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/235927bb-73ed-4bcb-85b0-9b6b0365f1dd.png" alt="typeofNaN - newtab" /></p>]]></description>
+    </item>
+    <item>
+      <title>背影“一米八”</title>
+      <link>https://typeofnan.cn/map?point=2</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:2</guid>
+      <pubDate>Sat, 07 Mar 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：背影“一米八”。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/66550b23-922e-41dc-949e-5bb25a326622.jpeg" alt="背影“一米八”" /></p>]]></description>
+    </item>
+    <item>
+      <title>Prospect · 项目</title>
+      <link>https://typeofnan.cn/project?id=52</link>
+      <guid isPermaLink="false">urn:typeofnan:project:52</guid>
+      <pubDate>Mon, 02 Mar 2026 14:08:29 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>在线简历编辑器 - 支持多模板、主题色、中英双语，可导出 JSON 与打印 PDF。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/63d2bb82-98e3-4a42-a7a4-94df1bc7485a.png" alt="Prospect" /></p>]]></description>
+    </item>
+    <item>
+      <title>广州，新年好！</title>
+      <link>https://typeofnan.cn/map?point=36</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:36</guid>
+      <pubDate>Mon, 23 Feb 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：广州，新年好！。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/4fed6d7b-1096-472f-8e25-3ef76927ae15.jpeg" alt="广州，新年好！" /></p>]]></description>
+    </item>
+    <item>
+      <title>门前大桥下，游过一群鸭</title>
+      <link>https://typeofnan.cn/map?point=7</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:7</guid>
+      <pubDate>Tue, 10 Feb 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：门前大桥下，游过一群鸭。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/e77945b4-9a30-4545-9003-ddaffbb9ed53.jpg" alt="门前大桥下，游过一群鸭" /></p>]]></description>
+    </item>
+    <item>
+      <title>海珠湖树上红灯笼</title>
+      <link>https://typeofnan.cn/map?point=8</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:8</guid>
+      <pubDate>Tue, 10 Feb 2026 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：海珠湖树上红灯笼。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/6f9076e4-0ee6-4293-be1d-9d109d7e69a2.jpg" alt="海珠湖树上红灯笼" /></p>]]></description>
+    </item>
+    <item>
+      <title>Zegocity - 积分商城 · 项目</title>
+      <link>https://typeofnan.cn/project?id=51</link>
+      <guid isPermaLink="false">urn:typeofnan:project:51</guid>
+      <pubDate>Wed, 12 Nov 2025 13:54:52 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>该项目具备积分抽奖、积分兑换、奖品、订单、物流等一系列功能。内嵌到Zegocity应用中，供用户完成任务获取积分兑换奖品使用</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2025/11/ebb1f462-e58a-4c3a-982b-958ec8b4f23d.png" alt="Zegocity - 积分商城" /></p>]]></description>
+    </item>
+    <item>
+      <title>金钟水库转一圈</title>
+      <link>https://typeofnan.cn/map?point=81</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:81</guid>
+      <pubDate>Sat, 08 Nov 2025 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：金钟水库转一圈。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/4204e99e-0bce-4ace-8aa6-b21803922723.jpeg" alt="金钟水库转一圈" /></p>]]></description>
+    </item>
+    <item>
+      <title>来喝朱总的喜酒</title>
+      <link>https://typeofnan.cn/map?point=80</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:80</guid>
+      <pubDate>Fri, 03 Oct 2025 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：来喝朱总的喜酒。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/8a9adf0d-97d0-4062-bb3b-3e21ae58e37e.jpeg" alt="来喝朱总的喜酒" /></p>]]></description>
+    </item>
+    <item>
+      <title>逛逛逛，天河儿童公园</title>
+      <link>https://typeofnan.cn/map?point=79</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:79</guid>
+      <pubDate>Sat, 13 Sep 2025 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：逛逛逛，天河儿童公园。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/a2d8648c-db7d-489d-9992-3d3a4f9f4140.jpeg" alt="逛逛逛，天河儿童公园" /></p>]]></description>
+    </item>
+    <item>
+      <title>Lottie Emojis · 项目</title>
+      <link>https://typeofnan.cn/project?id=48</link>
+      <guid isPermaLink="false">urn:typeofnan:project:48</guid>
+      <pubDate>Wed, 23 Jul 2025 13:41:39 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一款有关于emoji表情包的Lottie动画库。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/af7c9ccc-dacb-4a4a-861c-b94f499f244e.png" alt="Lottie Emojis" /></p>]]></description>
+    </item>
+    <item>
+      <title>开满了的向日葵</title>
+      <link>https://typeofnan.cn/map?point=37</link>
+      <guid isPermaLink="false">urn:typeofnan:map-point:37</guid>
+      <pubDate>Fri, 18 Jul 2025 00:00:00 GMT</pubDate>
+      <category>足迹</category>
+      <description><![CDATA[<p>在时光足迹中留下的一处坐标：开满了的向日葵。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/media/2026/08/729551a3-0499-45c5-8b21-5d48d163ec5b.jpeg" alt="开满了的向日葵" /></p>]]></description>
+    </item>
+    <item>
+      <title>typeofNaN - 个人网站 · 项目</title>
+      <link>https://typeofnan.cn/project?id=47</link>
+      <guid isPermaLink="false">urn:typeofnan:project:47</guid>
+      <pubDate>Wed, 16 Jul 2025 07:19:58 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>使用Next.js + Nest.js开发的个人站点，静态化部署。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/a398b892-7485-4fd0-ab84-d3a0265878a7.png" alt="typeofNaN - 个人网站" /></p>]]></description>
+    </item>
+    <item>
+      <title>Unocss Config · 项目</title>
+      <link>https://typeofnan.cn/project?id=46</link>
+      <guid isPermaLink="false">urn:typeofnan:project:46</guid>
+      <pubDate>Mon, 07 Jul 2025 14:31:26 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一款快速配置 Unocss，内含预设，转换，命名集合等的NPM包。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/6fe0c59e-e047-4d81-8067-b3795a43b83e.png" alt="Unocss Config" /></p>]]></description>
+    </item>
+    <item>
+      <title>Click Love Heart · 项目</title>
+      <link>https://typeofnan.cn/project?id=45</link>
+      <guid isPermaLink="false">urn:typeofnan:project:45</guid>
+      <pubDate>Thu, 03 Jul 2025 14:34:35 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一款点击鼠标，快速生成爱心动画的NPM包。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/434a557f-7340-4bf2-98f0-e246c663aeb7.png" alt="Click Love Heart" /></p>]]></description>
+    </item>
+    <item>
+      <title>Zegocity - 数据报表大屏 · 项目</title>
+      <link>https://typeofnan.cn/project?id=44</link>
+      <guid isPermaLink="false">urn:typeofnan:project:44</guid>
+      <pubDate>Wed, 02 Jul 2025 09:16:18 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>Zegocity的项目数据大屏。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2025/07/3d77bd26-ed42-4515-be60-d03a92dd0898.png" alt="Zegocity - 数据报表大屏" /></p>]]></description>
+    </item>
+    <item>
+      <title>ZegoPay - 官网 · 项目</title>
+      <link>https://typeofnan.cn/project?id=43</link>
+      <guid isPermaLink="false">urn:typeofnan:project:43</guid>
+      <pubDate>Wed, 02 Jul 2025 09:13:51 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>支付软件ZegoPay的官网。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2025/07/97da32cf-09e3-4e30-98d4-d2c0f4e1aafc.png" alt="ZegoPay - 官网" /></p>]]></description>
+    </item>
+    <item>
+      <title>Showroom · 项目</title>
+      <link>https://typeofnan.cn/project?id=42</link>
+      <guid isPermaLink="false">urn:typeofnan:project:42</guid>
+      <pubDate>Wed, 02 Jul 2025 09:06:39 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>展示一些前端开发视觉效果，小demo。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2026/12/1198069d-f9e8-4350-98d1-87c6f1525619.png" alt="Showroom" /></p>]]></description>
+    </item>
+    <item>
+      <title>Zegocity - NodePress服务 · 项目</title>
+      <link>https://typeofnan.cn/project?id=41</link>
+      <guid isPermaLink="false">urn:typeofnan:project:41</guid>
+      <pubDate>Wed, 02 Jul 2025 09:03:23 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>一款用于快速生成大数据的应用服务</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2025/07/2f222bc2-8410-4dcf-9777-55d140e83971.png" alt="Zegocity - NodePress服务" /></p>]]></description>
+    </item>
+    <item>
+      <title>Zegocity - 数据爬取迁移 · 项目</title>
+      <link>https://typeofnan.cn/project?id=40</link>
+      <guid isPermaLink="false">urn:typeofnan:project:40</guid>
+      <pubDate>Tue, 01 Jul 2025 13:36:40 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>爬取小红书、抖音、TikTok等平台的图文视频数据，迁移上传到自身业务平台中。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2025/07/8b177cfd-4913-45f1-af60-fc75c99a47c1.png" alt="Zegocity - 数据爬取迁移" /></p>]]></description>
+    </item>
+    <item>
+      <title>ZegoSMS - 短信管理系统 · 项目</title>
+      <link>https://typeofnan.cn/project?id=39</link>
+      <guid isPermaLink="false">urn:typeofnan:project:39</guid>
+      <pubDate>Tue, 01 Jul 2025 13:32:05 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>ZegoSMS的短信后台管理系统，集成ooredoo、MPT、MyTel、Atom等多个平台的对接方式。</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2025/07/9e623721-3d6e-418c-a477-7fc5b3bd2ea1.png" alt="ZegoSMS - 短信管理系统" /></p>]]></description>
+    </item>
+    <item>
+      <title>Zegocity - 后台管理系统 · 项目</title>
+      <link>https://typeofnan.cn/project?id=38</link>
+      <guid isPermaLink="false">urn:typeofnan:project:38</guid>
+      <pubDate>Tue, 01 Jul 2025 13:28:39 GMT</pubDate>
+      <category>项目</category>
+      <description><![CDATA[<p>Zegocity 后台管理系统</p><p><img src="https://typeofnan.oss-cn-guangzhou.aliyuncs.com/project/2025/07/a5389538-2eef-45c6-a5a9-c5674121ad81.png" alt="Zegocity - 后台管理系统" /></p>]]></description>
+    </item>
+  </channel>
+</rss>

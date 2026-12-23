@@ -92,7 +92,21 @@ const Project = () => {
   useEffect(() => {
     ;(async () => {
       const { data } = await ProjectGroupApi.getProjectGroupList()
-      if (data) setProjectGroupList(data)
+      if (!data) return
+      setProjectGroupList(data)
+
+      // 支持 RSS/外链深链 /project?id=<id>：直接打开对应项目详情
+      const requestedId = Number(new URLSearchParams(window.location.search).get('id'))
+      if (!requestedId) return
+      const exists = data.some((group) =>
+        group.projectList?.some((project) => project.projectId === requestedId),
+      )
+      if (!exists) return
+      const { data: detail } = await ProjectApi.getDetail(requestedId)
+      if (detail) {
+        setProjectDetail(detail)
+        setIsModalOpen(true)
+      }
     })()
   }, [])
 

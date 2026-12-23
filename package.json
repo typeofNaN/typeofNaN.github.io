@@ -21,12 +21,12 @@
     "test": "node --experimental-strip-types --test src/**/*.test.ts",
     "dev": "vite dev --port 4000",
     "dev:next": "next dev --turbopack -p 4000",
-    "build": "next build && node scripts/stamp-sw.mjs out",
+    "build": "node scripts/generate-feed.mjs && next build && node scripts/stamp-sw.mjs out",
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write src/",
     "dev:vinext": "vite dev --port 4000",
-    "build:vinext": "vite build && node scripts/stamp-sw.mjs dist/client",
+    "build:vinext": "node scripts/generate-feed.mjs && vite build && node scripts/stamp-sw.mjs dist/client",
     "start:vinext": "vinext start"
   },
   "dependencies": {

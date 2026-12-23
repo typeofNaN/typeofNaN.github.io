@@ -16,6 +16,7 @@ import {
   Gift,
   Wrench,
   MessageCircle,
+  Rss,
 } from 'lucide-react'
 import type { ComponentProps, CSSProperties } from 'react'
 
@@ -44,6 +45,7 @@ const icons = {
   'ri:github-fill': SiGithub,
   'ri:history-line': History,
   'ri:message-line': MessageCircle,
+  'ri:rss-line': Rss,
   'solar:album-bold': Album,
 } as const
 
