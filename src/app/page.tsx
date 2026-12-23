@@ -46,7 +46,7 @@ const getHelloStr = () => {
 
 const typeitOptions = {
   strings: [
-    `Hello，${getHelloStr()}！我是 typeofNaN，一名软件开发工程师。欢迎来到我的个人空间。这里展示了一些我的足迹、博客、项目、生活。茫茫人海，很幸运，在这里，遇见你 ❤️`,
+    `Hello，${getHelloStr()}！我是 typeofNaN，一名软件开发工程师。欢迎来到我的个人空间。这里展示了一些我的足迹、博客、项目、生活。如你所见，我有着还不错的设计灵感和编码能力，我会经常在Github上开源一些「有用」或「没用」的小物件。如果有些输出恰好帮助了你，也期待你的Follow和Star。茫茫人海，很幸运，在这里，遇见你 ❤️`,
   ],
   lifeLike: true,
   speed: 120,
@@ -95,14 +95,20 @@ const Home = () => {
                 </h1>
               </div>
             </div>
-            <p className={`${ENTER_CLASS[2]} mt-7 max-w-full text-[clamp(22px,3vw,34px)] leading-[1.35] font-semibold [overflow-wrap:anywhere] max-[800px]:mt-[22px] max-[800px]:text-[22px]`}>
+            <p
+              className={`${ENTER_CLASS[2]} mt-7 max-w-full text-[clamp(22px,3vw,34px)] leading-[1.35] font-semibold [overflow-wrap:anywhere] max-[800px]:mt-[22px] max-[800px]:text-[22px]`}
+            >
               <span className="max-[800px]:block">喜欢就是信仰，</span>
               <span className="max-[800px]:block">热爱会是力量</span>
             </p>
-            <p className={`${ENTER_CLASS[3]} mt-[10px] max-w-full text-[15px] text-[var(--hero-muted)] [overflow-wrap:anywhere] max-[800px]:max-w-[18rem] max-[800px]:text-sm max-[800px]:leading-[1.65]`}>
+            <p
+              className={`${ENTER_CLASS[3]} mt-[10px] max-w-full text-[15px] text-[var(--hero-muted)] [overflow-wrap:anywhere] max-[800px]:max-w-[18rem] max-[800px]:text-sm max-[800px]:leading-[1.65]`}
+            >
               软件开发工程师，记录代码、项目与生活。
             </p>
-            <div className={`${ENTER_CLASS[4]} mt-[26px] flex max-w-full flex-wrap items-center gap-[10px] max-[360px]:gap-2`}>
+            <div
+              className={`${ENTER_CLASS[4]} mt-[26px] flex max-w-full flex-wrap items-center gap-[10px] max-[360px]:gap-2`}
+            >
               <Link
                 href={GITHUB_URL}
                 target="_blank"
