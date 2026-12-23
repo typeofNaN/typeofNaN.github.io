@@ -7,7 +7,8 @@
  * - 同源静态资源（JS/CSS/图标）：stale-while-revalidate
  * - 跨域请求（远程 API / OSS 图片 / 地图瓦片 / CDN）：不缓存，直接走网络
  *
- * 更新策略：安装后不立即接管，等待页面调用 postMessage('SKIP_WAITING') 再激活。
+ * 更新策略：安装完成即接管（skipWaiting + clients.claim），
+ * 由页面监听 controllerchange 判断是否为真实版本切换并提示刷新。
  */
 
 // 版本号由 scripts/stamp-sw.mjs 在构建时注入为构建时间戳（形如 20261222T195200）。
@@ -23,12 +24,13 @@ const SHELL = [
   '/icons/icon-maskable-512.png',
 ]
 
-/* 安装：预缓存应用外壳。逐个缓存，单个失败不影响整体安装。 */
+/* 安装：预缓存应用外壳后主动跳过等待，避免 waiting 状态残留导致重复提示。 */
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(SHELL.map((url) => cache.add(url)))),
+      .then((cache) => Promise.allSettled(SHELL.map((url) => cache.add(url))))
+      .then(() => self.skipWaiting()),
   )
 })
 
@@ -44,7 +46,7 @@ self.addEventListener('activate', (event) => {
   )
 })
 
-/* 页面通知有等待中的新版本时，跳过等待完成激活。 */
+/* 兼容旧版页面脚本可能发出的 SKIP_WAITING 消息（新版已改为安装即接管）。 */
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting()
 })

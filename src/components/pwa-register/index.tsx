@@ -1,18 +1,17 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { RefreshCw, X } from 'lucide-react'
 
 /**
  * PWA 注册组件
  * - 生产环境注册 /sw.js，开发环境跳过，避免缓存干扰 HMR
- * - 发现新版本时显示更新提示，用户点击后再让新 SW 接管并刷新
- * - 首次安装（clients.claim）不算更新，不触发刷新
+ * - SW 安装后立即接管；仅当「已有 controller 的前提下再次发生 controllerchange」
+ *   才视为真实版本更新，避免首次安装或 waiting 残留造成误报
+ * - 点击「立即更新」直接刷新页面，不依赖 waiting/postMessage 握手
  * - theme-color 跟随站点明暗主题，让浏览器地址栏与页面一致
  */
 const PwaRegister = () => {
-  // 用户是否已主动确认更新：只有主动更新后的 controllerchange 才刷新页面
-  const updateConfirmed = useRef(false)
   const [hasUpdate, setHasUpdate] = useState(false)
   const [dismissed, setDismissed] = useState(false)
 
@@ -21,34 +20,24 @@ const PwaRegister = () => {
     if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return
 
     let cancelled = false
+    // 首次安装（clients.claim）不算更新，只有原本就受控时才提示
+    let hadController = Boolean(navigator.serviceWorker.controller)
 
     const onControllerChange = () => {
-      if (!updateConfirmed.current) return
-      updateConfirmed.current = false
-      window.location.reload()
+      if (!hadController) {
+        hadController = true
+        return
+      }
+      if (cancelled) return
+      setHasUpdate(true)
+      setDismissed(false)
     }
     navigator.serviceWorker.addEventListener('controllerchange', onControllerChange)
 
     const register = async () => {
       try {
-        const registration = await navigator.serviceWorker.register('/sw.js')
-        if (cancelled) return
-
-        // 页面打开时已存在等待中的新 SW
-        if (registration.waiting && navigator.serviceWorker.controller) {
-          setHasUpdate(true)
-        }
-
-        registration.addEventListener('updatefound', () => {
-          const installing = registration.installing
-          if (!installing) return
-          installing.addEventListener('statechange', () => {
-            // installed 且存在旧 controller，说明是版本更新而非首次安装
-            if (installing.state === 'installed' && navigator.serviceWorker.controller) {
-              setHasUpdate(true)
-            }
-          })
-        })
+        // updateViaCache: 'none' 绕过 HTTP 缓存检查 sw.js，减少部署后的更新延迟
+        await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
       } catch {
         // 注册失败不影响站点正常使用（如非 HTTPS、受限浏览器）
       }
@@ -82,18 +71,6 @@ const PwaRegister = () => {
     return () => observer.disconnect()
   }, [])
 
-  const handleUpdate = useCallback(() => {
-    updateConfirmed.current = true
-    navigator.serviceWorker
-      .getRegistration()
-      .then((registration) => registration?.waiting?.postMessage({ type: 'SKIP_WAITING' }))
-      .catch(() => {
-        // 通知失败则直接刷新，避免用户卡在提示上
-        updateConfirmed.current = false
-        window.location.reload()
-      })
-  }, [])
-
   if (!hasUpdate || dismissed) return null
 
   return (
@@ -105,7 +82,7 @@ const PwaRegister = () => {
       <span className="min-w-0 flex-1">发现新版本，更新后即可查看最新内容</span>
       <button
         type="button"
-        onClick={handleUpdate}
+        onClick={() => window.location.reload()}
         className="shrink-0 rounded-md bg-[var(--site-accent)] px-3 py-1.5 font-medium text-white transition hover:bg-[var(--site-accent-hover)]"
       >
         立即更新
