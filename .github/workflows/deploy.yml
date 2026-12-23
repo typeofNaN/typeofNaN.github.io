@@ -3,10 +3,22 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - main # 设置触发分支，通常是 main 或 master
+      - main
+  workflow_dispatch: # 支持在 Actions 页面手动重新部署（无需再依赖 gh-pages 分支）
+
+# deploy-pages 通过 OIDC 获取部署令牌，需要 pages:write 与 id-token:write
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只允许一个部署，且不打断正在进行的部署
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
@@ -22,15 +34,29 @@ jobs:
           node-version: '22'
           cache: 'pnpm'
 
-      - name: Install and Build 🔧 # 安装依赖并构建项目
+      # 由 GitHub Actions 直接部署 Pages 时的标准配置步骤
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install and Build 🔧
         run: |
           pnpm install --frozen-lockfile
           pnpm run build
-          # pnpm run export # 对于 Next.js 应用，使用 npm run export 来生成静态文件
-          touch out/.nojekyll # GitHub Pages 需要这个文件来正确处理 Jekyll 站点
-      - name: Deploy 🚀
-        uses: JamesIves/github-pages-deploy-action@releases/v3
+          touch out/.nojekyll # 静态产物不经过 Jekyll 处理，保留该文件作为兜底
+
+      # 把 out/ 打包为 Pages 构建产物（artifact），不再推送到 gh-pages 分支
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BRANCH: gh-pages # 部署到的分支，GitHub Pages 使用的是 gh-pages 分支
-          FOLDER: out # 指定静态文件所在的目录，这里是 Next.js 导出后的 out 目录
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy 🚀
+        id: deployment
+        uses: actions/deploy-pages@v4

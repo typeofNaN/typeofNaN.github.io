@@ -80,7 +80,7 @@ pnpm dev
 | 产物 | `dist/client/` | `out/` |
 | 定位 | 本地开发提速、验证新链路 | **线上 GitHub Pages 构建** |
 
-GitHub Actions 始终执行 `pnpm build` 并发布 `out/`，因此 Vinext 只影响本地开发体验，**不改变线上托管路径**。
+GitHub Actions 始终执行 `pnpm build` 并以 Pages artifact 发布 `out/`，因此 Vinext 只影响本地开发体验，**不改变线上托管路径**。
 
 ## 环境变量
 
@@ -120,9 +120,13 @@ scripts/stamp-sw.mjs     # 构建后把 __BUILD_VERSION__ 替换为时间戳
 
 ## 构建与部署
 
-1. 推送到 `main` 分支触发 [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)。
-2. 流水线：Setup pnpm（读 `packageManager`）→ Node 22 → `pnpm install --frozen-lockfile` → `pnpm build` → `touch out/.nojekyll`。
-3. `JamesIves/github-pages-deploy-action` 把 `out/` 发布到 `gh-pages` 分支，GitHub Pages 从该分支提供静态文件。
+使用 GitHub 官方 `actions/deploy-pages` **直接从 Actions 部署**，不再需要 `gh-pages` 分支。
+
+1. 推送到 `main`（或在 Actions 页手动触发 `workflow_dispatch`）启动 [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)。
+2. `build` job：Setup pnpm（读 `packageManager`）→ Node 22 → `actions/configure-pages@v5` → `pnpm install --frozen-lockfile` → `pnpm build` → `touch out/.nojekyll` → `actions/upload-pages-artifact@v3` 把 `out/` 上传为 Pages artifact。
+3. `deploy` job：在 `github-pages` environment 下由 `actions/deploy-pages@v4` 发布产物。不再向分支推送文件，权限改为 `pages: write` + `id-token: write` 的 OIDC 令牌；`concurrency: pages` 保证同一时间只有一个部署且不被打断。
+
+> **一次性配置（必做）**：仓库 `Settings → Pages → Build and deployment → Source` 需选 **GitHub Actions**（而非 "Deploy from a branch"），否则 `deploy-pages` 会失败。自定义域名 `typeofnan.cn` 在 `Settings → Pages → Custom domain` 配置，不依赖 `CNAME` 文件。
 
 本地验证生产产物：
 
@@ -150,6 +154,7 @@ grep "const CACHE_VERSION" out/sw.js   # 应显示时间戳，而非 __BUILD_VER
 - **域名白名单**：新增自定义域名需同步更新 `src/utils/domain-guard/index.ts` 的 `ALLOWED_HOSTNAMES`，否则生产构建下会被守卫跳转到 `https://typeofnan.cn`；域名守卫仅在 `NODE_ENV=production` 注入。
 - **PWA 缓存**：开发环境不注册 Service Worker；本地调试若遇缓存干扰，先检查浏览器 Application → Service Workers / Cache Storage。跨域的 API、OSS 图片、地图瓦片一律不缓存。
 - **依赖版本**：`pnpm.overrides` 固定了多个传递依赖，更新 `pnpm-lock.yaml` 前先跑 `pnpm build` 与 `pnpm test`。
+- **Pages 来源**：改由 Actions 部署后，若 `Settings → Pages → Source` 仍是 "Deploy from a branch"，`deploy-pages` 会因拿不到部署环境而报错；旧 `gh-pages` 分支可在确认新流水线部署成功后删除（`git push origin --delete gh-pages`），删除前先确认自定义域名 DNS 与 Pages 设置无误。
 - **Git 远程**：除 GitHub `origin` 外还配置了 Gitee 镜像推送地址，推送时注意目标仓库。
 
 ## 许可证与联系
