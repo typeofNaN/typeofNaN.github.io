@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type ComponentType } from 'react'
+import { useEffect, useRef, useState, type ComponentType } from 'react'
 import Link from 'next/link'
 import {
   BadgeCheck,
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { SiGithub, SiGitee, SiJsdelivr, SiNpm } from '@icons-pack/react-simple-icons'
 import { fetchAllPlatformStats, type PlatformData, type PlatformKey } from '@/src/utils/open-source-stats'
+import { easeOutExpo, formatCountUp, type CountFormat } from '@/src/utils/count-up'
 import { REVEAL_CLASS } from '@/src/constants/reveal'
 
 const GITHUB_USERNAME = 'typeofNaN'
@@ -27,17 +28,16 @@ const CACHE_KEY = `open-source-stats:${GITHUB_USERNAME}:${NPM_USERNAME}:${GITEE_
 const CACHE_TTL = 15 * 60_000
 const FALLBACK_TTL = 12 * 60 * 60_000
 
-const NUMBER_FORMAT = new Intl.NumberFormat('en-US')
-const formatNumber = (value: number | null | undefined) =>
-  value === null || value === undefined ? '—' : NUMBER_FORMAT.format(value)
-const formatScore = (value: number | undefined) => (value === undefined ? '—' : value.toFixed(3))
+const COUNT_DURATION = 1100
+/** waiting: 未进入视口；counting: 播放计数动画；static: 减少动效时直接显示终值 */
+type CountMode = 'waiting' | 'counting' | 'static'
 
 type MetricDef = {
   icon: LucideIcon
   label: string
   unit: string
   get: (data: Partial<PlatformData>) => number | null | undefined
-  format?: 'score'
+  format?: CountFormat
   accent?: boolean
 }
 
@@ -109,25 +109,106 @@ const CARD_CLASS = [
   'hover:shadow-[var(--site-shadow)] motion-reduce:hover:translate-y-0',
 ].join(' ')
 
-const StatRow = ({ metric, data }: { metric: MetricDef; data: Partial<PlatformData> }) => {
-  const value = metric.get(data)
-  const text = metric.format === 'score' ? formatScore(value ?? undefined) : formatNumber(value)
+/** 数据就绪且进入视口后，用 rAF 把数字从 0 缓动到真实值 */
+const CountUpNumber = ({
+  value,
+  format = 'number',
+  mode,
+  delay,
+  accent,
+}: {
+  value: number | null | undefined
+  format?: CountFormat
+  mode: CountMode
+  delay: number
+  accent?: boolean
+}) => {
+  const [display, setDisplay] = useState<number | null>(null)
+  const displayRef = useRef<number | null>(null)
+  const startedRef = useRef(false)
+
+  useEffect(() => {
+    if (mode !== 'counting' || value === null || value === undefined) return
+    const from = startedRef.current ? (displayRef.current ?? 0) : 0
+    startedRef.current = true
+    displayRef.current = from
+    setDisplay(from)
+
+    let frame = 0
+    let startTime: number | null = null
+    const tick = (now: number) => {
+      if (startTime === null) startTime = now
+      const elapsed = now - startTime - delay
+      if (elapsed < 0) {
+        frame = requestAnimationFrame(tick)
+        return
+      }
+      const current = from + (value - from) * easeOutExpo(elapsed / COUNT_DURATION)
+      displayRef.current = current
+      setDisplay(current)
+      if (elapsed < COUNT_DURATION) frame = requestAnimationFrame(tick)
+      else {
+        displayRef.current = value
+        setDisplay(value)
+      }
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [mode, value, delay])
+
+  const finalText = value === null || value === undefined ? '—' : formatCountUp(value, format)
+  const text = value === null || value === undefined ? '—' : mode === 'static' ? finalText : formatCountUp(display ?? 0, format)
+
+  return (
+    <strong
+      className={`text-[15px] leading-none font-bold tabular-nums ${accent ? 'text-[#cb3837]' : 'text-[var(--site-foreground)]'}`}
+    >
+      {/* 动画过程只对视觉可见，读屏器始终读到最终真实值 */}
+      <span aria-hidden="true">{finalText === '—' ? '—' : text}</span>
+      <span className="sr-only">{finalText}</span>
+    </strong>
+  )
+}
+
+const StatRow = ({
+  metric,
+  data,
+  mode,
+  delay,
+}: {
+  metric: MetricDef
+  data: Partial<PlatformData>
+  mode: CountMode
+  delay: number
+}) => {
   const RowIcon = metric.icon
   return (
     <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0 text-[12px] leading-[1.7] text-[var(--site-muted)]">
       <RowIcon className="h-[13px] w-[13px] shrink-0 text-[var(--site-subtle)]" strokeWidth={1.7} aria-hidden="true" />
       <span>{metric.label}</span>
-      <strong
-        className={`text-[15px] leading-none font-bold tabular-nums ${metric.accent ? 'text-[#cb3837]' : 'text-[var(--site-foreground)]'}`}
-      >
-        {text}
-      </strong>
+      <CountUpNumber
+        value={metric.get(data)}
+        format={metric.format}
+        mode={mode}
+        delay={delay}
+        accent={metric.accent}
+      />
       <span>{metric.unit}</span>
     </div>
   )
 }
 
-const StatCard = ({ platform, data }: { platform: PlatformDef; data: Partial<PlatformData> }) => {
+const StatCard = ({
+  platform,
+  data,
+  mode,
+  index,
+}: {
+  platform: PlatformDef
+  data: Partial<PlatformData>
+  mode: CountMode
+  index: number
+}) => {
   const Logo = platform.logo
   return (
     <Link
@@ -149,8 +230,14 @@ const StatCard = ({ platform, data }: { platform: PlatformDef; data: Partial<Pla
         />
       </div>
       <div className="flex flex-col gap-2">
-        {platform.metrics.map((metric) => (
-          <StatRow key={metric.label + metric.unit} metric={metric} data={data} />
+        {platform.metrics.map((metric, metricIndex) => (
+          <StatRow
+            key={metric.label + metric.unit}
+            metric={metric}
+            data={data}
+            mode={mode}
+            delay={index * 90 + metricIndex * 70}
+          />
         ))}
       </div>
     </Link>
@@ -162,6 +249,29 @@ const OpenSourceStats = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
   const [retry, setRetry] = useState(0)
+  const [inView, setInView] = useState(false)
+  const [reduceMotion, setReduceMotion] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+  const mode: CountMode = reduceMotion ? 'static' : inView ? 'counting' : 'waiting'
+
+  // 数字动画只在区块进入视口时启动；数据晚于滚动到达时由 CountUpNumber 的 value 变化自动补播
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReduceMotion(media.matches)
+    const element = sectionRef.current
+    if (!element || media.matches) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.12 },
+    )
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -237,6 +347,7 @@ const OpenSourceStats = () => {
 
   return (
     <section
+      ref={sectionRef}
       data-reveal
       className={`${REVEAL_CLASS} border-b border-[var(--site-border)] py-8 max-[800px]:py-7`}
       aria-labelledby="open-source-stats-title"
@@ -246,8 +357,8 @@ const OpenSourceStats = () => {
         GitHub、NPM、Gitee 与 jsDelivr 开源数据
       </h2>
       <div className="grid grid-cols-4 gap-3 max-[1100px]:grid-cols-2 max-[560px]:grid-cols-1">
-        {PLATFORMS.map((platform) => (
-          <StatCard key={platform.key} platform={platform} data={data} />
+        {PLATFORMS.map((platform, index) => (
+          <StatCard key={platform.key} platform={platform} data={data} mode={mode} index={index} />
         ))}
       </div>
       {error && (
